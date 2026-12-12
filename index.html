@@ -54,7 +54,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 
 <!-- ===== HEADER ===== -->
 <style>
-header{position:fixed;inset:0 0 auto;z-index:20;display:grid;grid-template-columns:1fr 1fr 1fr max-content 1fr 1fr;column-gap:max(var(--margin),4vw);gap:var(--margin);padding:var(--margin);mix-blend-mode:normal}
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:flex-end;align-items:flex-start;gap:max(var(--margin),4vw);padding:var(--margin);text-align:right}
+header .nav-col{align-items:flex-end}
 .logo svg{width:clamp(28px,3.4vw,44px);height:auto;display:block}
 .nav-col{display:flex;flex-direction:column;gap:.1em}
 .roll{display:inline-flex;align-items:flex-start;gap:.25em;width:max-content}
@@ -65,16 +66,14 @@ header{position:fixed;inset:0 0 auto;z-index:20;display:grid;grid-template-colum
 .clock{justify-self:end;display:flex;gap:.4em;align-items:baseline}
 .clock i{width:.45em;height:.45em;border-radius:50%;background:var(--white);display:inline-block;transform:translateY(-.1em)}
 header .hin{transform:translateY(100%)}
-@media(max-width:760px){header{grid-template-columns:1fr}.hide-s{display:none}}
+@media(max-width:760px){header{gap:6vw}}
 </style>
 <header>
-  <span class="hide-s"></span><span class="hide-s"></span>
-  <div class="nav-col hide-s"><button class="roll" data-roll id="openAbout"><span class="m"><span class="hin">À propos</span></span></button></div>
-  <div class="nav-col hide-s">
+  <div class="nav-col"><button class="roll" data-roll id="openAbout"><span class="m"><span class="hin">À propos</span></span></button></div>
+  <div class="nav-col">
     <a class="roll" data-roll href="mailto:marie.hgt.1406@gmail.com"><span class="m"><span class="hin">marie.hgt.1406@gmail.com</span></span></a>
     <a class="roll" data-roll href="tel:+33766062569"><span class="m"><span class="hin">+33 7 66 06 25 69</span></span></a>
   </div>
-  <div class="nav-col hide-s"><span class="m"><span class="hin">Design de marque</span></span></div>
 </header>
 
 <!-- ===== SLIDER PLEIN ÉCRAN ===== -->
@@ -87,7 +86,7 @@ header .hin{transform:translateY(100%)}
 .img::after{content:"";position:absolute;inset:0;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .img::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0006 0,#0000 22%,#0000 60%,#0008 100%)}
 .title{position:absolute;left:calc(var(--margin) + clamp(28px,7vw,80px));bottom:clamp(44px,8vh,72px);z-index:3;font-size:var(--fs-xl);line-height:var(--lh-xl);letter-spacing:var(--ls-xl);font-weight:400;pointer-events:none;display:flex;gap:.22em}
-.title .m{padding-bottom:.08em;margin-bottom:-.08em}
+.title .m{flex:none;padding-bottom:.08em;margin-bottom:-.08em}
 .title .m span{transform:translateY(100%)}
 .nums{position:absolute;left:var(--margin);bottom:clamp(50px,8.6vh,80px);z-index:4;display:flex;clip-path:polygon(0 100%,100% 100%,100% 100%,0 100%)}
 .nums .roller{display:grid;overflow:hidden}
@@ -166,7 +165,7 @@ html:not(.touch) *{cursor:none!important}
 <div class="cursor" aria-hidden="true"><div class="dot"></div></div>
 
 <footer>
-  <a class="roll" data-roll href="https://www.linkedin.com/"><span class="m"><span class="hin">LinkedIn</span></span></a>
+  <a class="roll" data-roll href="https://www.linkedin.com/in/marie-huguet-960896302?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener"><span class="m"><span class="hin">LinkedIn</span></span></a>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
@@ -175,13 +174,13 @@ html:not(.touch) *{cursor:none!important}
 {
 /* ===== DONNÉES (fictives) ===== */
 const projects = [
-  {name:"Nocturne", bg:"#111 url(img/01.jpg) center/cover no-repeat"},
-  {name:"Kelp", bg:"#111 url(img/02.jpg) center/cover no-repeat"},
-  {name:"Vanta", bg:"#111 url(img/03.jpg) center/cover no-repeat"},
-  {name:"Ferro", bg:"#111 url(img/04.jpg) center/cover no-repeat"},
-  {name:"Ostra", bg:"#111 url(img/05.jpg) center/cover no-repeat"},
-  {name:"Lumen", bg:"#111 url(img/06.jpg) center/cover no-repeat"},
-  {name:"Lumen II", bg:"#111 url(img/07.jpg) center/cover no-repeat"},
+  {name:"Pantoufle Club", bg:"#111 url(img/01.jpg) center/cover no-repeat"},
+  {name:"Nivea", bg:"#111 url(img/02.jpg) center/cover no-repeat"},
+  {name:"Y2K Reloaded", bg:"#111 url(img/03.jpg) center/cover no-repeat"},
+  {name:"Vogue", bg:"#111 url(img/04.jpg) center/cover no-repeat"},
+  {name:"Nvidia", bg:"#111 url(img/05.jpg) center/cover no-repeat"},
+  {name:"Formule 1", bg:"#111 url(img/06.jpg) center/cover no-repeat"},
+  {name:"Megatron", bg:"#111 url(img/07.jpg) center/cover no-repeat"},
 ];
 
 /* ===== EASES (courbes reprises du site analysé) ===== */
@@ -353,6 +352,19 @@ function enter(){
     .to("footer .hin",{y:0,duration:1,ease:E.reveal,stagger:.08},.5);
 }
 gsap.set(".title .m>span",{y:0,yPercent:100});
+/* ajuste la taille des titres longs à la largeur de l'écran */
+function fitTitles(){
+  slides.forEach(sl=>{
+    const h=$(".title",sl), shown=sl.classList.contains("on");
+    if(!shown) sl.style.cssText+=";display:block;visibility:hidden";
+    h.style.fontSize="";
+    const avail=innerWidth-h.getBoundingClientRect().left-parseFloat(getComputedStyle($("footer")).paddingRight)*2;
+    const w=h.scrollWidth, fs=parseFloat(getComputedStyle(h).fontSize);
+    if(w>avail) h.style.fontSize=(fs*avail/w)+"px";
+    if(!shown){ sl.style.display=""; sl.style.visibility=""; }
+  });
+}
+fitTitles(); document.fonts&&document.fonts.ready.then(fitTitles); addEventListener("resize",fitTitles);
 if(RM){ gsap.set(".loader",{display:"none"}); enter().progress(1); } else intro();
 }
 </script>
