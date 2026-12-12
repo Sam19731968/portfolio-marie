@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Starter portfolio motion</title>
+<meta name="claude:search" content="Starter kit de portfolio de studio de design, sombre et typographique : loader avec compteur, slider plein écran de projets avec parallaxe inversée, mode index en bande, panneau latéral, curseur personnalisé et liens à texte roulant. Animations GSAP avec courbes personnalisées. Base de travail de type site portfolio Webflow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== TOKENS (voir DESIGN-SYSTEM.md) ===== */
+:root{
+  color-scheme:dark;
+  --black:#1a1a1a; --lightblack:#212121; --darkgrey:#272727; --white:#fff;
+  --grey:#a3a3a3; --mid-grey:#7a7771; --natural-grey:#a8a59c; --offwhite:#f8f3ed;
+  --border-white:#ffffff4d;
+  --font:"Inter Tight","PP Neue Montreal","Neue Montreal",Helvetica,Arial,sans-serif;
+  --margin:clamp(8px,.95vw,14px);
+  --fs-s:clamp(12px,1.49vw,16px);  --ls-s:.028em; --lh-s:1.2;      /* nav / descripteurs */
+  --fs-num:clamp(10px,1.25vw,13px); --ls-num:.07em;                 /* (01) */
+  --fs-xl:clamp(56px,17.9vw,300px); --ls-xl:-.032em; --lh-xl:.8;  /* titre display */
+  --e-page:cubic-bezier(.645,.045,.355,1);
+  --e-reveal:cubic-bezier(.22,1,.36,1);
+  --e-out:cubic-bezier(.215,.61,.355,1);
+}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--black);color:var(--white)}
+body{font:500 var(--fs-s)/var(--lh-s) var(--font);letter-spacing:var(--ls-s);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter-spacing:inherit}
+.m{display:block;overflow:hidden}            /* masque */
+.m>*{display:block}
+.num{font-size:var(--fs-num);letter-spacing:var(--ls-num);font-weight:400}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:1px solid var(--white);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ===== LOADER ===== -->
+<style>
+.loader{position:fixed;inset:0;z-index:50;background:var(--black);display:flex;flex-direction:column;justify-content:space-between;padding:var(--margin)}
+.loader h2{font-size:var(--fs-xl);line-height:var(--lh-xl);letter-spacing:var(--ls-xl);font-weight:400}
+.loader h2 .m{padding-bottom:.06em}
+.loader h2 span span,.loader .count span{transform:translateY(100%)}
+.loader .count{align-self:flex-end;display:flex;gap:.4em}
+</style>
+<div class="loader" aria-hidden="true">
+  <span></span>
+  <h2><span class="m"><span>Studio</span></span><span class="m"><span>Ekko</span></span></h2>
+  <div class="count"><span class="m"><span class="num">Chargement</span></span><span class="m"><span class="num" id="cnt">0</span></span></div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<style>
+header{position:fixed;inset:0 0 auto;z-index:20;display:grid;grid-template-columns:1fr 1fr 1fr max-content 1fr 1fr;column-gap:max(var(--margin),4vw);gap:var(--margin);padding:var(--margin);mix-blend-mode:normal}
+.logo svg{width:clamp(28px,3.4vw,44px);height:auto;display:block}
+.nav-col{display:flex;flex-direction:column;gap:.1em}
+.roll{display:inline-flex;align-items:flex-start;gap:.25em;width:max-content}
+.roll .m{height:calc(1em * var(--lh-s))}
+.roll .m span{line-height:var(--lh-s)}
+.roll sup{font-size:.68em;line-height:1.3;font-weight:400}
+.roll[aria-current] {opacity:1}
+.clock{justify-self:end;display:flex;gap:.4em;align-items:baseline}
+.clock i{width:.45em;height:.45em;border-radius:50%;background:var(--white);display:inline-block;transform:translateY(-.1em)}
+header .hin{transform:translateY(100%)}
+@media(max-width:760px){header{grid-template-columns:1fr}.hide-s{display:none}}
+</style>
+<header>
+  <span class="hide-s"></span><span class="hide-s"></span>
+  <div class="nav-col hide-s"><button class="roll" data-roll id="openAbout"><span class="m"><span class="hin">À propos</span></span></button></div>
+  <div class="nav-col hide-s">
+    <a class="roll" data-roll href="mailto:marie.hgt.1406@gmail.com"><span class="m"><span class="hin">marie.hgt.1406@gmail.com</span></span></a>
+    <a class="roll" data-roll href="tel:+33766062569"><span class="m"><span class="hin">+33 7 66 06 25 69</span></span></a>
+  </div>
+  <div class="nav-col hide-s"><span class="m"><span class="hin">Design de marque</span></span></div>
+</header>
+
+<!-- ===== SLIDER PLEIN ÉCRAN ===== -->
+<style>
+.stage{position:fixed;inset:0}
+.slide{position:absolute;inset:0;display:none}
+.slide.on{display:block}
+.wrap{position:absolute;inset:0;overflow:hidden;will-change:transform}
+.img{position:absolute;inset:0;will-change:transform;background-size:cover}
+.img::after{content:"";position:absolute;inset:0;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.img::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0006 0,#0000 22%,#0000 60%,#0008 100%)}
+.title{position:absolute;left:calc(var(--margin) + clamp(28px,7vw,80px));bottom:clamp(44px,8vh,72px);z-index:3;font-size:var(--fs-xl);line-height:var(--lh-xl);letter-spacing:var(--ls-xl);font-weight:400;pointer-events:none;display:flex;gap:.22em}
+.title .m{padding-bottom:.08em;margin-bottom:-.08em}
+.title .m span{transform:translateY(100%)}
+.nums{position:absolute;left:var(--margin);bottom:clamp(50px,8.6vh,80px);z-index:4;display:flex;clip-path:polygon(0 100%,100% 100%,100% 100%,0 100%)}
+.nums .roller{display:grid;overflow:hidden}
+.nums .roller span{grid-area:1/1}
+.ctrl{position:fixed;top:50%;z-index:5;transform:translateY(-50%)}
+.ctrl.prev{left:var(--margin)} .ctrl.next{right:var(--margin)}
+.line{position:fixed;left:0;height:1px;background:var(--border-white);width:0;z-index:4}
+.line.mid{top:62%}
+.line.foot{bottom:calc(var(--margin)*2 + 1.2em)}
+.minimize{position:fixed;right:var(--margin);top:calc(62% - 14px);width:28px;height:28px;border-radius:50%;background:var(--white);color:var(--black);z-index:6;display:grid;place-items:center;clip-path:inset(100% 0 0 0)}
+.minimize svg{width:14px}
+footer{position:fixed;inset:auto 0 0;z-index:5;display:flex;justify-content:flex-end;padding:var(--margin)}
+footer .soc{display:flex;gap:clamp(16px,4vw,48px)}
+footer .hin{transform:translateY(100%)}
+</style>
+<main class="stage" aria-roledescription="carousel" aria-label="Projets sélectionnés">
+  <div id="slides"></div>
+  <div class="nums" aria-hidden="true"><span>(0</span><span class="roller" id="roller"></span><span>)</span></div>
+  <button class="ctrl prev roll" data-roll aria-label="Projet précédent"><span class="m"><span>[←] Précédent</span></span></button>
+  <button class="ctrl next roll" data-roll aria-label="Projet suivant"><span class="m"><span>Suivant [→]</span></span></button>
+  <div class="line mid"></div><div class="line foot"></div>
+  <button class="minimize" id="minimize" aria-label="Voir tous les projets"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.4"><path d="M2 4h10M2 7h10M2 10h10"/></svg></button>
+  <p class="sr" aria-live="polite" id="live"></p>
+</main>
+
+<!-- ===== MODE INDEX (bande) ===== -->
+<style>
+.strip{position:fixed;inset:0;z-index:8;display:none;align-items:flex-end;padding:0 var(--margin) clamp(60px,10vh,96px);overflow-x:auto;scrollbar-width:none}
+.strip ol{list-style:none;display:flex;gap:var(--margin)}
+.card{width:clamp(180px,22vw,320px);flex:none;clip-path:inset(100% 0 0 0)}
+.card .pic{aspect-ratio:3/4;position:relative;overflow:hidden}
+.card .pic .img{transition:transform 1s var(--e-reveal)}
+.card:hover .pic .img{transform:scale(1.04)}
+.card p{display:flex;gap:.4em;margin-top:.6em}
+</style>
+<section class="strip" id="strip" aria-label="Index des projets"><ol id="cards"></ol></section>
+
+<!-- ===== PANNEAU LATÉRAL ===== -->
+<style>
+.panel{position:fixed;inset:0;z-index:30;display:none;background:#0000}
+.sheet{position:absolute;top:0;right:0;bottom:0;width:min(100%,max(52vw,560px));background:var(--lightblack);padding:calc(var(--margin)*2);overflow-y:auto}
+.sheet .close{position:absolute;top:var(--margin);right:var(--margin)}
+.sheet h3{font-size:clamp(32px,4.5vw,64px);line-height:.92;letter-spacing:-.02em;font-weight:400;margin:clamp(80px,14vh,160px) 0 clamp(32px,6vh,64px);max-width:14ch}
+.sheet .body{font-size:clamp(15px,1.15vw,18px);line-height:1.4;letter-spacing:.04em;max-width:38em;color:var(--offwhite)}
+.sheet .body+.body{margin-top:1.2em}
+.sheet .br{height:1px;background:var(--border-white);width:0;margin:clamp(32px,6vh,64px) 0 1em}
+.sheet dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1.4em var(--margin)}
+.sheet dt{color:var(--grey);text-transform:uppercase;font-size:var(--fs-num);letter-spacing:.075em;margin-bottom:.4em}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.w>span{display:inline-block}
+.sample{color:var(--mid-grey);font-size:var(--fs-num);margin-top:3em}
+</style>
+<div class="panel" id="panel" role="dialog" aria-modal="true" aria-label="À propos">
+  <div class="sheet" id="sheet" tabindex="-1">
+    <button class="close roll" data-roll id="closeAbout"><span class="m"><span>[Fermer]</span></span></button>
+    <h3 class="split" data-kind="lead">Un studio indépendant qui construit des marques par le mouvement.</h3>
+    <p class="body split">Identités, systèmes typographiques et sites éditoriaux pour des marques culturelles et sportives. Chaque projet part d’une idée simple, puis se décline jusqu’au moindre détail d’interaction.</p>
+    <p class="body split">Ce panneau sert de gabarit pour une page projet : remplacez les textes, gardez la mécanique de révélation ligne par ligne.</p>
+    <div class="br"></div>
+    <dl>
+      <div><dt class="split" data-kind="small">Services</dt><dd class="split" data-kind="small">Identité, direction artistique, web</dd></div>
+      <div><dt class="split" data-kind="small">Basé à</dt><dd class="split" data-kind="small">Paris</dd></div>
+      <div><dt class="split" data-kind="small">Contact</dt><dd class="split" data-kind="small">marie.hgt.1406@gmail.com</dd></div>
+    </dl>
+    <p class="sample">Contenu d’exemple : studio, projets et coordonnées sont fictifs.</p>
+  </div>
+</div>
+
+<!-- ===== CURSEUR ===== -->
+<style>
+.cursor{position:fixed;left:0;top:0;z-index:99;pointer-events:none}
+.dot{width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;border:1px solid #fff}
+html.touch .cursor{display:none}
+html:not(.touch) *{cursor:none!important}
+</style>
+<div class="cursor" aria-hidden="true"><div class="dot"></div></div>
+
+<footer>
+  <a class="roll" data-roll href="https://www.linkedin.com/"><span class="m"><span class="hin">LinkedIn</span></span></a>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
+<script>
+{
+/* ===== DONNÉES (fictives) ===== */
+const projects = [
+  {name:"Nocturne", bg:"#111 url(img/01.jpg) center/cover no-repeat"},
+  {name:"Kelp", bg:"#111 url(img/02.jpg) center/cover no-repeat"},
+  {name:"Vanta", bg:"#111 url(img/03.jpg) center/cover no-repeat"},
+  {name:"Ferro", bg:"#111 url(img/04.jpg) center/cover no-repeat"},
+  {name:"Ostra", bg:"#111 url(img/05.jpg) center/cover no-repeat"},
+  {name:"Lumen", bg:"#111 url(img/06.jpg) center/cover no-repeat"},
+  {name:"Lumen II", bg:"#111 url(img/07.jpg) center/cover no-repeat"},
+];
+
+/* ===== EASES (courbes reprises du site analysé) ===== */
+gsap.registerPlugin(CustomEase);
+const E = {
+  page:   CustomEase.create("page",   ".645,.045,.355,1"),
+  reveal: CustomEase.create("reveal", ".22,1,.36,1"),
+  text:   CustomEase.create("text",   ".35,.15,.35,1"),
+  line:   CustomEase.create("line",   ".65,.05,.36,1"),
+  hin:    CustomEase.create("hin",    ".65,.05,.36,1"),
+  hout:   CustomEase.create("hout",   ".23,1,.32,1"),
+  slowfade: CustomEase.create("slowfade","1,0,1,.93"),
+};
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const TOUCH = matchMedia("(hover: none), (pointer: coarse)").matches;
+if (TOUCH) document.documentElement.classList.add("touch");
+const $ = (s,c=document)=>c.querySelector(s), $$ = (s,c=document)=>[...c.querySelectorAll(s)];
+const pad = n => String(n);
+
+/* ===== RENDU ===== */
+$("#slides").innerHTML = projects.map((p,i)=>`
+  <article class="slide${i?'':' on'}" aria-roledescription="slide" aria-label="${i+1} sur ${projects.length}">
+    <div class="wrap"><div class="img" style="background:${p.bg}"></div></div>
+    <h2 class="title">${p.name.split(" ").map(w=>`<span class="m"><span>${w}</span></span>`).join("")}</h2>
+  </article>`).join("");
+$("#roller").innerHTML = projects.map((_,i)=>`<span>${i+1}</span>`).join("");
+$("#cards").innerHTML = projects.map((p,i)=>`
+  <li class="card"><button data-i="${i}" style="text-align:left;width:100%">
+    <div class="pic"><div class="img" style="background:${p.bg}"></div></div>
+    <p><span class="num">(0${i+1})</span><span>${p.name}</span></p>
+  </button></li>`).join("");
+
+/* duplique le texte des liens .roll pour l'effet "texte roulant" */
+$$("[data-roll] .m").forEach(m=>{ const s=m.firstElementChild; if(!s) return; const c=s.cloneNode(true); c.classList.remove("hin"); c.setAttribute("aria-hidden","true"); m.appendChild(c); });
+
+const slides=$$(".slide"), wraps=slides.map(s=>$(".wrap",s)), imgs=slides.map(s=>$(".img",s)), words=slides.map(s=>$$(".title .m>span",s));
+const digits=$$("#roller span");
+const S={i:0, mode:"full", busy:false};
+
+/* ===== HORLOGE ===== */
+
+
+/* ===== CURSEUR ===== */
+if(!TOUCH){
+  const cur=$(".cursor"), dot=$(".dot");
+  const qx=gsap.quickTo(cur,"x",{duration:.05,ease:"none"}), qy=gsap.quickTo(cur,"y",{duration:.05,ease:"none"});
+  addEventListener("pointermove",e=>{qx(e.clientX);qy(e.clientY)},{passive:true});
+  const hov=t=>t&&t.closest&&t.closest("a,button");
+  document.addEventListener("mouseover",e=>{ if(hov(e.target)) gsap.to(dot,{scale:2.4,backgroundColor:"rgba(255,255,255,0)",duration:.35,ease:E.hin,overwrite:"auto"}) });
+  document.addEventListener("mouseout",e=>{ if(hov(e.target)&&!hov(e.relatedTarget)) gsap.to(dot,{scale:1,backgroundColor:"rgba(255,255,255,1)",duration:.8,ease:E.hout,overwrite:"auto"}) });
+  document.addEventListener("pointerdown",()=>gsap.timeline().to(dot,{scale:"+=.5",duration:.35,ease:E.hin}).to(dot,{scale:hovNow()?2.4:1,duration:.8,ease:E.hout}));
+  let last=null; document.addEventListener("mouseover",e=>last=e.target); const hovNow=()=>hov(last);
+}
+
+/* ===== LIENS À TEXTE ROULANT ===== */
+if(!TOUCH) $$("[data-roll]").forEach(el=>{
+  const t=()=>$$(".m>*",el);
+  el.addEventListener("mouseenter",()=>gsap.to(t(),{yPercent:-100,duration:.6,ease:E.hin,overwrite:"auto"}));
+  el.addEventListener("mouseleave",()=>gsap.to(t(),{yPercent:0,duration:1,ease:E.hout,overwrite:"auto"}));
+});
+
+/* ===== ÉTAT INITIAL DES CHIFFRES ===== */
+const showDigit=i=>digits.forEach((d,k)=>gsap.set(d,{yPercent:k===i?0:110}));
+showDigit(0);
+
+/* ===== CHANGEMENT DE SLIDE : parallaxe inversée wrap/img ===== */
+function go(to,dir){
+  const n=projects.length; to=(to%n+n)%n;
+  if(S.busy||S.mode!=="full"||to===S.i) return;
+  dir=dir||(to>S.i?1:-1); const L=dir*100, from=S.i; S.i=to; S.busy=true;
+  $("#live").textContent=`${projects[to].name}, projet ${to+1} sur ${n}`;
+  const D=RM?.01:1.1;
+  slides[to].classList.add("on"); gsap.set(slides[to],{zIndex:2}); gsap.set(slides[from],{zIndex:1});
+  gsap.timeline({defaults:{ease:E.page},onComplete:()=>{slides[from].classList.remove("on");gsap.set([wraps[from],imgs[from]],{xPercent:0});S.busy=false}})
+    .fromTo(wraps[from],{xPercent:0},{xPercent:-L,duration:D},0)
+    .fromTo(imgs[from], {xPercent:0},{xPercent: L,duration:D},0)
+    .fromTo(wraps[to],  {xPercent:L},{xPercent:0,duration:D},0)
+    .fromTo(imgs[to],   {xPercent:-L},{xPercent:0,duration:D},0)
+    .fromTo(words[from],{yPercent:0},{yPercent:-L,duration:RM?.01:.5,ease:E.hin,stagger:.03},0)
+    .fromTo(words[to],{yPercent:L},{yPercent:0,duration:D,ease:E.reveal,stagger:.06},RM?0:.34)
+    .fromTo(digits[from],{yPercent:0},{yPercent:-Math.sign(L)*110,duration:.5,ease:E.hin},0)
+    .fromTo(digits[to],{yPercent:Math.sign(L)*110},{yPercent:0,duration:D,ease:E.reveal},RM?0:.34);
+}
+$(".ctrl.next").onclick=()=>go(S.i+1,1);
+$(".ctrl.prev").onclick=()=>go(S.i-1,-1);
+let wheelT=0;
+addEventListener("wheel",e=>{ if(S.mode!=="full"||panelOpen) return; const now=performance.now(); const v=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX; if(Math.abs(v)<4||now-wheelT<900) return; wheelT=now; go(S.i+(v>0?1:-1),v>0?1:-1)},{passive:true});
+let tY=null; addEventListener("touchstart",e=>tY={x:e.touches[0].clientX,y:e.touches[0].clientY},{passive:true});
+addEventListener("touchmove",e=>{ if(!tY||S.mode!=="full"||panelOpen) return; const dx=e.touches[0].clientX-tY.x, dy=e.touches[0].clientY-tY.y, a=Math.abs(dx)>Math.abs(dy)?dx:dy; if(Math.abs(a)<40) return; tY=null; go(S.i+(a<0?1:-1),a<0?1:-1)},{passive:true});
+addEventListener("keydown",e=>{ if(panelOpen){ if(e.key==="Escape") closeAbout(); return } if(S.mode==="strip"){ if(e.key==="Escape") setMode("full"); return } if(["ArrowRight","ArrowDown"].includes(e.key)) go(S.i+1,1); if(["ArrowLeft","ArrowUp"].includes(e.key)) go(S.i-1,-1) });
+
+/* ===== MODE INDEX ↔ PLEIN ÉCRAN ===== */
+const strip=$("#strip"), cards=$$(".card");
+function setMode(m){
+  if(m===S.mode||S.busy) return; S.mode=m; S.busy=true;
+  const tl=gsap.timeline({defaults:{ease:E.page},onComplete:()=>S.busy=false});
+  if(m==="strip"){
+    tl.to(words[S.i],{yPercent:-100,duration:.75,ease:E.hin,stagger:.03},0)
+      .to(".nums",{clipPath:"polygon(0 100%,100% 100%,100% 100%,0 100%)",duration:.6},0)
+      .to(".ctrl,.line,.minimize",{opacity:0,duration:.8,ease:E.slowfade},0)
+      .to(wraps[S.i],{scale:.92,opacity:.25,duration:1},.2)
+      .set(strip,{display:"flex"},.42)
+      .fromTo(cards,{clipPath:"inset(100% 0% 0% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:1,stagger:.03},.42);
+  } else {
+    tl.to(cards,{clipPath:"inset(100% 0% 0% 0%)",duration:.7,stagger:.02},0)
+      .set(strip,{display:"none"},.8)
+      .to(wraps[S.i],{scale:1,opacity:1,duration:1},.2)
+      .to(".ctrl,.line,.minimize",{opacity:1,duration:.8},.5)
+      .to(".nums",{clipPath:"polygon(0 0,100% 0,100% 100%,0 100%)",duration:.8},.5)
+      .fromTo(words[S.i],{yPercent:100},{yPercent:0,duration:1.25,ease:E.reveal,stagger:.06},.4);
+  }
+  if(RM) tl.timeScale(20);
+}
+$("#minimize").onclick=()=>setMode("strip");
+$("#cards").addEventListener("click",e=>{ const b=e.target.closest("[data-i]"); if(!b) return; const i=+b.dataset.i;
+  if(i!==S.i){ slides[S.i].classList.remove("on"); gsap.set([wraps[S.i]],{scale:1,opacity:1}); gsap.set(words[S.i],{yPercent:100}); slides[i].classList.add("on"); gsap.set(wraps[i],{scale:.92,opacity:.25}); showDigit(i); S.i=i; }
+  setMode("full"); });
+
+/* ===== SPLIT EN LIGNES + RÉVÉLATION ===== */
+const PRESET={display:{d:1.3,line:.11,word:.03,max:.6},lead:{d:1.15,line:.09,word:.012,max:.55},body:{d:1,line:.075,word:.006,max:.45},small:{d:.8,line:.05,word:0,max:.25}};
+function split(el){ if(el.dataset.s) return; el.dataset.s=1; el.setAttribute("aria-label",el.textContent.trim());
+  el.innerHTML=el.textContent.trim().split(/\s+/).map(w=>`<span class="w" aria-hidden="true"><span>${w}</span></span>`).join(" "); }
+function reveal(el,kind,delay=0){
+  const p=PRESET[kind]||PRESET.body, lines=[]; let top=null;
+  $$(".w",el).forEach(w=>{ if(top===null||Math.abs(w.offsetTop-top)>2){lines.push([]);top=w.offsetTop} lines.at(-1).push(w.firstElementChild) });
+  const gap=lines.length>1?Math.min(p.line,p.max/(lines.length-1)):0, tl=gsap.timeline({delay});
+  lines.forEach((l,i)=>tl.fromTo(l,{yPercent:100},{yPercent:0,duration:p.d,ease:E.reveal,stagger:p.word},i*gap));
+  return tl;
+}
+
+/* ===== PANNEAU LATÉRAL ===== */
+const panel=$("#panel"), sheet=$("#sheet"); let panelOpen=false;
+$$(".split",panel).forEach(split);
+gsap.set(sheet,{xPercent:100}); gsap.set(".w>span",{yPercent:100});
+const ptl=gsap.timeline({paused:true,onReverseComplete:()=>gsap.set(panel,{display:"none"})})
+  .set(panel,{display:"block"},0)
+  .fromTo(panel,{backgroundColor:"rgba(0,0,0,0)"},{backgroundColor:"rgba(0,0,0,.5)",duration:.5,ease:E.hin},0)
+  .fromTo(sheet,{xPercent:100},{xPercent:0,duration:RM?.01:.95,ease:E.page},0)
+  .fromTo(".sheet .br",{width:"0%"},{width:"100%",duration:1,ease:E.line},.5);
+function openAbout(){ if(panelOpen) return; panelOpen=true; ptl.timeScale(1).play();
+  $$(".split",panel).forEach((el,i)=>reveal(el,el.dataset.kind||"body",.45+Math.min(i*.05,.3)));
+  sheet.focus({preventScroll:true}); }
+function closeAbout(){ if(!panelOpen) return; panelOpen=false; ptl.timeScale(1.6).reverse(); $("#openAbout").focus({preventScroll:true}); }
+$("#openAbout").onclick=openAbout; $("#closeAbout").onclick=closeAbout;
+panel.addEventListener("click",e=>{ if(e.target===panel) closeAbout() });
+
+/* ===== LOADER → ENTRÉE ===== */
+function intro(){
+  const tl=gsap.timeline();
+  tl.set(wraps[0],{yPercent:100})
+    .to(".loader h2 .m>span",{y:0,duration:1.2,ease:E.reveal,stagger:.1},.4)
+    .to(".loader .count .m>span",{y:0,duration:1.2,ease:E.reveal},.4)
+    .to({v:0},{v:100,duration:1.6,ease:"power1.inOut",onUpdate(){ $("#cnt").textContent=Math.ceil(this.targets()[0].v) }},1.2)
+    .to(".loader .count .m>span",{yPercent:-100,duration:1.1,ease:E.text},2.95)
+    .to(".loader h2 .m>span",{yPercent:-100,duration:1.2,ease:E.text},2.9)
+    .to(".loader",{yPercent:-100,duration:.95,ease:E.page},3.2)
+    .set(".loader",{display:"none"})
+    .to(wraps[0],{yPercent:0,duration:.95,ease:E.page},3.2)
+    .add(enter(),3.6);
+}
+function enter(){
+  return gsap.timeline()
+    .to("header .hin",{y:0,duration:1,ease:E.reveal,stagger:.03},0)
+    .to(words[0],{y:0,yPercent:0,duration:1.5,ease:E.reveal,stagger:.08},0)
+    .to(".line.mid",{width:"100%",duration:1.4,ease:E.line},0)
+    .to(".line.foot",{width:"100vw",duration:1.4,ease:E.line},.35)
+    .to(".nums",{clipPath:"polygon(0 0,100% 0,100% 100%,0 100%)",duration:1,ease:E.reveal},.3)
+    .to(".minimize",{clipPath:"inset(0% 0% 0% 0%)",duration:1,ease:E.reveal},.45)
+    .to("footer .hin",{y:0,duration:1,ease:E.reveal,stagger:.08},.5);
+}
+gsap.set(".title .m>span",{y:0,yPercent:100});
+if(RM){ gsap.set(".loader",{display:"none"}); enter().progress(1); } else intro();
+}
+</script>
+
+
+</body>
+</html>
