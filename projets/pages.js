@@ -10,6 +10,8 @@
          pos   : cadrage de l'image recadrée, ex. "left" ou "50% 30%"
      { label: "Intention", text: ["paragraphe", "paragraphe"] }
          <b>…</b> pour le gras
+     { video: "film.mp4", poster: "image.jpg", ratio: 1.44, alt: "…" }
+         vidéo avec bouton lecture, commandes, plein écran et son
      { sticker: "chemin.svg", style: "left:…;top:…;width:…;rotate:…" }
    `logoStyle` : taille / position du logo d'en-tête (CSS)
    `logoText`  : logo écrit en typo (Bodoni) quand il n'y a pas de fichier
@@ -130,7 +132,7 @@ window.PAGES = {
         cols: "1fr 1fr",
         left: [
           { img: "affiches.jpg", alt: "Trois affiches Nivea en bulle dans un escalier de métro" },
-          { img: "affiches.jpg", alt: "Trois affiches Nivea en bulle dans un escalier de métro" },
+          { video: "motion.mp4", poster: "motion-poster.jpg", ratio: 1.438, alt: "Vidéo motion promotionnelle Nivea Creme édition limitée" },
           { img: "pack.jpg", alt: "Packaging Nivea Creme multi-usages édition limitée et son pot" },
           { label: "Supports", text: [
             "La campagne print reprend l’idée du “fisheye”, un angle de prise de vue très tendance sur les réseaux sociaux, pour attirer la Gen Z avec des tendances qui leur parlent, tout en ramenant cette dimension de bulle de protection, où chaque individu est dans sa propre bulle, sa salle de bain du quotidien."

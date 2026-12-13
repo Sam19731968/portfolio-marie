@@ -192,6 +192,12 @@ footer .hin{transform:translateY(100%)}
 .lp-img{overflow:hidden;margin:0}
 .lp-img img{display:block;width:100%;height:auto}
 .lp-img.crop img{height:100%;object-fit:cover}
+.lp-video{position:relative;background:#030a3c}
+.lp-video video{display:block;width:100%;height:100%;object-fit:contain;background:#030a3c}
+.lp-play{position:absolute;inset:0;margin:auto;width:clamp(64px,7vw,104px);height:clamp(64px,7vw,104px);border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;box-shadow:0 8px 30px #0005;transition:transform .5s var(--e-out)}
+.lp-play svg{width:42%;margin-left:6%}
+.lp-play:hover{transform:scale(1.08)}
+.lp-video.playing .lp-play{display:none}
 .lp-txt{padding:clamp(18px,2.2vw,36px) clamp(6px,1.4vw,24px) clamp(26px,3.2vw,52px)}
 .lp-sticker{position:absolute;z-index:3;pointer-events:none;height:auto}
 @media(max-width:760px){.lp-sec{grid-template-columns:1fr!important}.lp-info{grid-template-columns:1fr}.lp-img{margin-left:0!important}.lp-logo{width:72%;bottom:-6.8vw}.lp-tags{bottom:auto;top:calc(var(--g)*3.2);font-size:13px}.lp-sticker{display:none}}
@@ -217,7 +223,7 @@ html:not(.touch) *{cursor:none!important}
   <a class="roll" data-roll href="https://www.linkedin.com/in/marie-huguet-960896302?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener"><span class="m"><span class="hin">LinkedIn</span></span></a>
 </footer>
 
-<script src="projets/pages.js?v=202612131659"></script>
+<script src="projets/pages.js?v=202612131706"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
 <script>
@@ -364,7 +370,9 @@ const PAGES=window.PAGES||{};
 /* construit la page projet à partir de projets/pages.js */
 function renderPage(p){
   const d=p.dir;
-  const blk=b=> b.img
+  const blk=b=> b.video
+    ? `<figure class="lp-img lp-video" style="${b.ratio?`aspect-ratio:${b.ratio};`:''}"><video src="${d+b.video}" ${b.poster?`poster="${d+b.poster}"`:''} preload="none" playsinline aria-label="${b.alt||''}"></video><button class="lp-play" aria-label="Lire la vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button></figure>`
+    : b.img
     ? `<figure class="lp-img${b.ratio?' crop':''}" style="${b.inset?`margin-left:${b.inset};`:''}${b.ratio?`aspect-ratio:${b.ratio};`:''}"><img src="${d+b.img}" alt="${b.alt||''}" decoding="async"${b.pos?` style="object-position:${b.pos}"`:''}></figure>`
     : b.sticker ? `<img class="lp-sticker" src="${d+b.sticker}" alt="" style="${b.style||''}">`
     : `<div class="lp-txt rv"><h3 class="lp-label">${b.label}</h3>${b.text.map(t=>`<p>${t}</p>`).join("")}</div>`;
@@ -406,6 +414,12 @@ function armReveals(){
 /* légère parallaxe de l'image d'en-tête */
 const setTone=()=>{ const ph=$(".lp-ph",caseBody); const lim=ph?(ph.offsetHeight||innerHeight)-90:40; document.documentElement.classList.toggle("on-white", caseOpen && caseEl.scrollTop>lim); };
 caseEl.addEventListener("scroll",setTone,{passive:true});
+/* vidéos des pages projets : bouton lecture puis commandes natives (avance, retour, son, plein écran) */
+caseBody.addEventListener("click",e=>{
+  const b=e.target.closest(".lp-play"); if(!b) return;
+  const f=b.closest(".lp-video"), v=f.querySelector("video");
+  f.classList.add("playing"); v.controls=true; v.play().catch(()=>{}); v.focus();
+});
 caseEl.addEventListener("scroll",()=>{ const h=$(".lp-ph img",caseBody); if(h&&!RM) gsap.set(h,{y:caseEl.scrollTop*.25-0}); },{passive:true});
 function fillCase(i){
   const p=projects[i], n=projects[(i+1)%projects.length];
@@ -434,6 +448,7 @@ function openCase(i){
 }
 function closeCase(){
   if(!caseOpen) return; caseOpen=false; document.documentElement.classList.remove('case-open','on-white');
+  $$('video',caseBody).forEach(v=>v.pause());
   gsap.timeline()
     .to(caseEl,{yPercent:100,duration:RM?.01:.85,ease:E.page},0)
     .to(".stage",{y:0,duration:RM?.01:.85,ease:E.page},0)
