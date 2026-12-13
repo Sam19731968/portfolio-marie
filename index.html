@@ -164,8 +164,8 @@ footer .hin{transform:translateY(100%)}
 <style>
 .open{position:absolute;inset:0;z-index:2;display:block}
 .case{position:fixed;inset:0;z-index:60;display:none;background:#fff;color:#111;overflow-y:auto;overscroll-behavior:contain}
-.case-bar{position:fixed;top:clamp(58px,5.4vw,84px);left:0;right:0;z-index:2;display:flex;justify-content:space-between;padding:var(--margin);color:#fff;text-shadow:0 1px 12px #0005;pointer-events:none;transition:color .4s var(--e-out)}
-html.on-white .case-bar{color:#111;text-shadow:none}
+.case-bar{position:fixed;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;padding:calc(clamp(58px,5.4vw,84px) + var(--margin)) var(--margin) var(--margin);background:#fff0;color:#fff;text-shadow:0 1px 12px #0005;pointer-events:none;transition:color .4s var(--e-out)}
+html.on-white .case-bar{color:#111;text-shadow:none;background:#fff;box-shadow:0 1px 0 #0000000f}
 .case-bar>*{pointer-events:auto}
 .lp-fallback{margin:0 auto;width:min(100%,1200px)}
 .lp-fallback img{display:block;width:100%;height:auto;min-height:60vh;background:#f2f2f2}
@@ -431,7 +431,7 @@ function openCase(i){
   caseOpen=true; document.documentElement.classList.add('case-open'); fillCase(i); jumpTo(i);
   gsap.timeline()
     .set(caseEl,{display:"block",opacity:1})
-    .fromTo(caseEl,{yPercent:100},{yPercent:0,duration:RM?.01:.95,ease:E.page},0)
+    .fromTo(caseEl,{yPercent:100},{yPercent:0,duration:RM?.01:.95,ease:E.page,onComplete:()=>gsap.set(caseEl,{clearProps:"transform"})},0)
     .to(".stage",{y:-110,duration:RM?.01:.95,ease:E.page},0)
     .fromTo(caseBody,{y:120},{y:0,duration:RM?.01:1.1,ease:E.reveal},.25)
     .fromTo(".lp-ph img",{scale:1.2},{scale:1,duration:RM?.01:1.6,ease:E.reveal},.15)
