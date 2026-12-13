@@ -216,7 +216,7 @@ html:not(.touch) *{cursor:none!important}
   <a class="roll" data-roll href="https://www.linkedin.com/in/marie-huguet-960896302?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener"><span class="m"><span class="hin">LinkedIn</span></span></a>
 </footer>
 
-<script src="projets/pages.js?v=202612131615"></script>
+<script src="projets/pages.js?v=202612131618"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
 <script>
@@ -379,10 +379,10 @@ function renderPage(p){
       <div><h3 class="lp-label">Brief</h3>${p.brief.map(t=>`<p>${t}</p>`).join("")}</div>
       <div><h3 class="lp-label">Délivrables</h3>${p.deliverables.map(t=>`<p style="margin:0">${t}</p>`).join("")}</div>
     </div>
-    <h2 class="lp-head rv">${p.headline}</h2>
+    ${p.headline?`<h2 class="lp-head rv">${p.headline}</h2>`:`<div style="height:clamp(56px,9vw,150px)"></div>`}
     ${p.sections.map(s=>`<section class="lp-sec" style="grid-template-columns:${s.cols||'1fr 1fr'}">
       <div class="lp-col">${s.left.map(blk).join("")}</div>
-      <div class="lp-col">${s.right.map(blk).join("")}</div>
+      ${s.right.length?`<div class="lp-col">${s.right.map(blk).join("")}</div>`:''}
     </section>`).join("")}
   </article>`;
 }

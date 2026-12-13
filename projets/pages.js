@@ -13,6 +13,7 @@
      { sticker: "chemin.svg", style: "left:…;top:…;width:…;rotate:…" }
    `logoStyle` : taille / position du logo d'en-tête (CSS)
    `logoText`  : logo écrit en typo (Bodoni) quand il n'y a pas de fichier
+   `headline` : facultatif ; `right: []` pour une seule colonne pleine largeur
    `cols` : largeur des deux colonnes, ex. "1fr 1fr" ou "2fr 3fr"
    ===================================================================== */
 window.PAGES = {
@@ -280,6 +281,27 @@ window.PAGES = {
           { img: "logo-construction.jpg", alt: "Construction du nouveau logo F1 en rouge sur fond de garage sombre", ratio: 1.82 },
           { img: "laptop.jpg", alt: "Landing page Formule 1 Ferrari affichée sur un ordinateur portable" }
         ]
+      }
+    ]
+  },
+  "megatron": {
+    dir: "projets/megatron/",
+    hero: "hero.jpg",
+    heroAlt: "Logo Megatron vert sur un fond de lignes de code, image de la vidéo lyrics",
+    tags: "Motion Design",
+    year: "2024",
+    level: "3ème année",
+    brief: [
+      "Création d’une vidéo lyrics sur la musique de son choix."
+    ],
+    deliverables: ["Vidéo Lyrics Motion"],
+    sections: [
+      {
+        cols: "1fr",
+        left: [
+          { img: "hero.jpg", alt: "Image de la vidéo lyrics Megatron : logo vert et barre de chargement sur du code" }
+        ],
+        right: []
       }
     ]
   }
