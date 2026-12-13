@@ -222,6 +222,37 @@ window.PAGES = {
         ]
       }
     ]
+  },
+  "nvidia": {
+    dir: "projets/nvidia/",
+    hero: "hero.jpg",
+    heroAlt: "Grand panneau publicitaire Nvidia « Rendez l’invisible visible » sous un ciel bleu",
+    tags: "Campagne publicitaire",
+    year: "2025",
+    level: "3ème année",
+    brief: [
+      "Pour le lancement de la nouvelle carte graphique RTX Pro 6000, Nvidia souhaite déployer une campagne de publicité qui diffère de ce qu’elle a l’habitude de proposer. La campagne cible des experts créatifs en besoin de qualité graphique."
+    ],
+    deliverables: ["Campagne publicitaire print"],
+    headline: "Rendez l’invisible, visible.",
+    sections: [
+      {
+        cols: "1fr 1fr",
+        left: [
+          { img: "affiches.jpg", alt: "Trois affiches Nvidia RTX Pro 6000 éclairées en vert dans un espace sombre" },
+          { label: "Concept", text: [
+            "Pour cette campagne, j’ai choisi un atout fort de la carte graphique RTX Pro 6000, celle de la technologie du Ray Tracing, qui permet à l’utilisateur d’obtenir une qualité graphique de visuels hors norme.",
+            "Ainsi, j’ai montré la puce à l’intérieur de la carte en train de projeter grâce à des faisceaux lumineux, ce qui s’affiche à l’écran de l’utilisateur.",
+            "Il y a trois affiches différentes, qui représentent chacune un métier de la création qui demande une ultra-qualité graphique différent : architecture, design automobile et photographie.",
+            "Le slogan “Rendez l’invisible visible” permet de dire au spectateur que la carte RTX Pro 6000 est si puissante qu’elle permet même de rendre des détails visuels habituellement invisibles (les pixels), visibles dans la vraie vie."
+          ]}
+        ],
+        right: [
+          { img: "panneau.jpg", alt: "Panneau d’affichage Nvidia avec une voiture en hologramme vert" },
+          { img: "magazine.jpg", alt: "Annonce pleine page Nvidia dans un magazine Wired ouvert sur une table", ratio: 1.33 }
+        ]
+      }
+    ]
   }
 
 };
