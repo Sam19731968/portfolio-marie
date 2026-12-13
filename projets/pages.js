@@ -276,7 +276,7 @@ window.PAGES = {
       {
         cols: "1fr 1fr",
         left: [
-          { img: "../nivea/pot.jpg", alt: "Pot Nivea Creme pris dans une bulle d’eau sur fond bleu" },
+          { video: "site.mp4", poster: "site-poster.jpg", ratio: 1.778, alt: "Démonstration de la landing page Formule 1 : navigation d’écurie en écurie" },
           { label: "Concept", text: [
             "J’ai choisi de retravailler la landing page et le logo de la F1. L’utilisateur peut naviguer d’écurie en écurie grâce aux boutons à droite et ainsi visualiser les avancées des points de la saison.",
             "Le logo est retravaillé selon la même dynamique que l’original, mais moins étiré en large et plus en hauteur."
