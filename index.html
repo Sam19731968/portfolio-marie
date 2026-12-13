@@ -59,7 +59,8 @@ header .nav-col{align-items:flex-end}
 .brand{margin-right:auto;text-align:left;font-weight:700;font-size:clamp(17px,1.9vw,26px);letter-spacing:-.03em}
 header{transition:color .4s var(--e-out)}
 html.case-open header{text-shadow:0 1px 12px #0005}
-html.case-open.on-white:not(.about-open) header{color:#111;text-shadow:none}
+html.case-open.on-white:not(.about-open) header{color:#111;text-shadow:none;background:#fff;box-shadow:0 1px 0 #0000000f}
+header{transition:color .4s var(--e-out),background-color .4s var(--e-out)}
 .logo svg{width:clamp(28px,3.4vw,44px);height:auto;display:block}
 .nav-col{display:flex;flex-direction:column;gap:.1em}
 .roll{display:inline-flex;align-items:flex-start;gap:.25em;width:max-content}
@@ -164,15 +165,12 @@ footer .hin{transform:translateY(100%)}
 <style>
 .open{position:absolute;inset:0;z-index:2;display:block}
 .case{position:fixed;inset:0;z-index:60;display:none;background:#fff;color:#111;overflow-y:auto;overscroll-behavior:contain}
-.case-bar{position:fixed;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;padding:calc(clamp(58px,5.4vw,84px) + var(--margin)) var(--margin) var(--margin);background:#fff0;color:#fff;text-shadow:0 1px 12px #0005;pointer-events:none;transition:color .4s var(--e-out)}
-html.on-white .case-bar{color:#111;text-shadow:none;background:#fff;box-shadow:0 1px 0 #0000000f}
-.case-bar>*{pointer-events:auto}
 .lp-fallback{margin:0 auto;width:min(100%,1200px)}
 .lp-fallback img{display:block;width:100%;height:auto;min-height:60vh;background:#f2f2f2}
 /* page projet construite (fidèle aux planches) */
 .lp{--g:clamp(10px,1.3vw,20px);font-family:var(--font);color:#111;letter-spacing:-.01em}
 .lp-hero{position:relative}
-.lp-ph{position:relative;overflow:hidden;width:100%;aspect-ratio:16/9;max-height:100svh;background:#111}
+.lp-ph{position:relative;overflow:hidden;width:100%;height:100vh;height:100svh;background:#111}
 .lp-ph img{display:block;width:100%;height:115%;object-fit:cover;will-change:transform}
 .lp-tags{position:absolute;right:var(--g);bottom:var(--g);color:#fff;font-size:clamp(14px,1.7vw,28px);letter-spacing:-.03em;text-shadow:0 1px 10px #0007}
 .lp-logo{position:absolute;left:var(--g);bottom:calc(min(52vw,760px)*-.095);width:min(52%,760px);z-index:2}
@@ -200,11 +198,7 @@ html.on-white .case-bar{color:#111;text-shadow:none;background:#fff;box-shadow:0
 .case-next .big{font-size:clamp(48px,12vw,200px);line-height:.85;letter-spacing:var(--ls-xl);font-weight:400}
 .cursor .lbl{position:absolute;left:18px;top:-.6em;white-space:nowrap;font-size:var(--fs-num);letter-spacing:var(--ls-num);opacity:0}
 </style>
-<div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="caseName" tabindex="-1">
-  <div class="case-bar">
-    <button class="roll" data-roll id="closeCase"><span class="m"><span>[Fermer]</span></span></button>
-    <span id="caseName"></span>
-  </div>
+<div class="case" id="case" role="dialog" aria-modal="true" aria-label="Page projet" tabindex="-1">
   <div id="caseBody"></div>
   <a class="case-next" id="caseNext" href="#"><span class="num">Projet suivant <span id="caseNextNum"></span></span><span class="big" id="caseNextName"></span></a>
 </div>
@@ -374,12 +368,12 @@ function renderPage(p){
     : b.sticker ? `<img class="lp-sticker" src="${d+b.sticker}" alt="" style="${b.style||''}">`
     : `<div class="lp-txt rv"><h3 class="lp-label">${b.label}</h3>${b.text.map(t=>`<p>${t}</p>`).join("")}</div>`;
   return `<article class="lp">
-    <header class="lp-hero">
+    <div class="lp-hero">
       <div class="lp-ph"><img src="${d+p.hero}" alt="${p.heroAlt||''}" decoding="async"></div>
       ${p.logo?`<div class="lp-logo" style="${p.logoStyle||''}"><img src="${d+p.logo}" alt="${p.logoAlt||''}"></div>`:''}
       ${p.logoText?`<div class="lp-logo lp-logotxt" style="${p.logoStyle||''}">${p.logoText}</div>`:''}
       <p class="lp-tags">${p.tags}</p>
-    </header>
+    </div>
     <div class="lp-year rv"><b>${p.year}</b><span>${p.level}</span></div>
     <div class="lp-info rv"><div class="lp-extra">${(p.extras||[]).map(t=>`<h3 class="lp-label">${t}</h3>`).join("")}</div>
       <div><h3 class="lp-label">Brief</h3>${p.brief.map(t=>`<p>${t}</p>`).join("")}</div>
@@ -409,7 +403,7 @@ function armReveals(){
   [...imgsEl,...txt].forEach(el=>caseIO.observe(el));
 }
 /* légère parallaxe de l'image d'en-tête */
-const setTone=()=>{ const ph=$(".lp-ph",caseBody); const lim=ph?ph.offsetHeight-90:40; document.documentElement.classList.toggle("on-white", caseOpen && caseEl.scrollTop>lim); };
+const setTone=()=>{ const ph=$(".lp-ph",caseBody); const lim=ph?(ph.offsetHeight||innerHeight)-90:40; document.documentElement.classList.toggle("on-white", caseOpen && caseEl.scrollTop>lim); };
 caseEl.addEventListener("scroll",setTone,{passive:true});
 caseEl.addEventListener("scroll",()=>{ const h=$(".lp-ph img",caseBody); if(h&&!RM) gsap.set(h,{y:caseEl.scrollTop*.25-0}); },{passive:true});
 function fillCase(i){
@@ -418,8 +412,7 @@ function fillCase(i){
   const pg=PAGES[p.slug];
   caseBody.innerHTML = pg ? renderPage(pg) : `<figure class="lp-fallback"><img src="${p.page}" alt="Présentation du projet ${p.name}" decoding="async"></figure>`;
   armReveals(); setTimeout(setTone,0);
-  $("#caseName").textContent=`(0${i+1}) ${p.name}`;
-  $("#caseNextNum").textContent=`(0${(i+1)%projects.length+1})`;
+    $("#caseNextNum").textContent=`(0${(i+1)%projects.length+1})`;
   $("#caseNextName").textContent=n.name; $("#caseNext").href="#"+n.slug;
   caseEl.scrollTop=0;
 }
@@ -433,7 +426,6 @@ function openCase(i){
     .set(caseEl,{display:"block",opacity:1})
     .fromTo(caseEl,{yPercent:100},{yPercent:0,duration:RM?.01:.95,ease:E.page,onComplete:()=>gsap.set(caseEl,{clearProps:"transform"})},0)
     .to(".stage",{y:-110,duration:RM?.01:.95,ease:E.page},0)
-    .fromTo(caseBody,{y:120},{y:0,duration:RM?.01:1.1,ease:E.reveal},.25)
     .fromTo(".lp-ph img",{scale:1.2},{scale:1,duration:RM?.01:1.6,ease:E.reveal},.15)
     .fromTo(".lp-logo",{yPercent:60,opacity:0},{yPercent:0,opacity:1,duration:RM?.01:1.2,ease:E.reveal},.55)
     .fromTo(".lp-tags",{y:20,opacity:0},{y:0,opacity:1,duration:RM?.01:1,ease:E.reveal},.7);
@@ -450,7 +442,7 @@ function closeCase(){
 const route=()=>{ const i=projects.findIndex(p=>p.slug===location.hash.slice(1)); i>=0?openCase(i):closeCase(); };
 function leaveCase(){ try{ history.pushState(null,"",location.pathname+location.search) }catch(_){ location.hash="" } closeCase(); }
 addEventListener("hashchange",route);
-$("#closeCase").onclick=leaveCase;
+
 /* logo Marie Huguet : retour à l'accueil sur le projet 01 */
 function goHome(){
   if(caseOpen) leaveCase();
