@@ -253,6 +253,35 @@ window.PAGES = {
         ]
       }
     ]
+  },
+  "formule-1": {
+    dir: "projets/f1/",
+    hero: "hero.jpg",
+    heroAlt: "Ordinateur portable affichant la landing page Formule 1 Ferrari, posé sur les genoux",
+    tags: "Webdesign",
+    year: "2025",
+    level: "3ème année",
+    brief: [
+      "Création d’une landing page et refonte d’un logo sur le thème de notre choix."
+    ],
+    deliverables: ["Landing page - Logo"],
+    headline: "Un site Formule 1 plus épuré, moderne et intuitif.",
+    sections: [
+      {
+        cols: "1fr 1fr",
+        left: [
+          { img: "../nivea/pot.jpg", alt: "Pot Nivea Creme pris dans une bulle d’eau sur fond bleu" },
+          { label: "Concept", text: [
+            "J’ai choisi de retravailler la landing page et le logo de la F1. L’utilisateur peut naviguer d’écurie en écurie grâce aux boutons à droite et ainsi visualiser les avancées des points de la saison.",
+            "Le logo est retravaillé selon la même dynamique que l’original, mais moins étiré en large et plus en hauteur."
+          ]}
+        ],
+        right: [
+          { img: "logo-construction.jpg", alt: "Construction du nouveau logo F1 en rouge sur fond de garage sombre", ratio: 1.82 },
+          { img: "laptop.jpg", alt: "Landing page Formule 1 Ferrari affichée sur un ordinateur portable" }
+        ]
+      }
+    ]
   }
 
 };
