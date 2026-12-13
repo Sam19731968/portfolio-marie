@@ -54,8 +54,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 
 <!-- ===== HEADER ===== -->
 <style>
-header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:flex-end;align-items:flex-start;gap:max(var(--margin),4vw);padding:var(--margin);text-align:right}
+header{position:fixed;inset:0 0 auto;z-index:70;display:flex;justify-content:flex-end;align-items:flex-start;gap:max(var(--margin),4vw);padding:var(--margin);text-align:right}
 header .nav-col{align-items:flex-end}
+.brand{margin-right:auto;text-align:left;font-weight:700;font-size:clamp(17px,1.9vw,26px);letter-spacing:-.03em}
+html.case-open header{mix-blend-mode:difference}
+html.about-open header{mix-blend-mode:normal}
 .logo svg{width:clamp(28px,3.4vw,44px);height:auto;display:block}
 .nav-col{display:flex;flex-direction:column;gap:.1em}
 .roll{display:inline-flex;align-items:flex-start;gap:.25em;width:max-content}
@@ -69,6 +72,7 @@ header .hin{transform:translateY(100%)}
 @media(max-width:760px){header{gap:6vw}}
 </style>
 <header>
+  <a class="brand roll" data-roll href="#" id="home" aria-label="Marie Huguet – retour à l’accueil"><span class="m"><span class="hin">Marie Huguet</span></span></a>
   <div class="nav-col"><button class="roll" data-roll id="openAbout"><span class="m"><span class="hin">À propos</span></span></button></div>
   <div class="nav-col">
     <a class="roll" data-roll href="mailto:marie.hgt.1406@gmail.com"><span class="m"><span class="hin">marie.hgt.1406@gmail.com</span></span></a>
@@ -126,9 +130,9 @@ footer .hin{transform:translateY(100%)}
 
 <!-- ===== PANNEAU LATÉRAL ===== -->
 <style>
-.panel{position:fixed;inset:0;z-index:30;display:none;background:#0000}
+.panel{position:fixed;inset:0;z-index:65;display:none;background:#0000}
 .sheet{position:absolute;top:0;right:0;bottom:0;width:min(100%,max(52vw,560px));background:var(--lightblack);padding:calc(var(--margin)*2);overflow-y:auto}
-.sheet .close{position:absolute;top:var(--margin);right:var(--margin)}
+.sheet .close{position:absolute;top:clamp(58px,5.4vw,84px);right:var(--margin)}
 .sheet h3{font-size:clamp(32px,4.5vw,64px);line-height:.92;letter-spacing:-.02em;font-weight:400;margin:clamp(80px,14vh,160px) 0 clamp(32px,6vh,64px);max-width:14ch}
 .sheet .body{font-size:clamp(15px,1.15vw,18px);line-height:1.4;letter-spacing:.04em;max-width:38em;color:var(--offwhite)}
 .sheet .body+.body{margin-top:1.2em}
@@ -159,7 +163,7 @@ footer .hin{transform:translateY(100%)}
 <style>
 .open{position:absolute;inset:0;z-index:2;display:block}
 .case{position:fixed;inset:0;z-index:60;display:none;background:#fff;color:#111;overflow-y:auto;overscroll-behavior:contain}
-.case-bar{position:fixed;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;padding:var(--margin);color:#fff;mix-blend-mode:difference;pointer-events:none}
+.case-bar{position:fixed;top:clamp(58px,5.4vw,84px);left:0;right:0;z-index:2;display:flex;justify-content:space-between;padding:var(--margin);color:#fff;mix-blend-mode:difference;pointer-events:none}
 .case-bar>*{pointer-events:auto}
 .lp-fallback{margin:0 auto;width:min(100%,1200px)}
 .lp-fallback img{display:block;width:100%;height:auto;min-height:60vh;background:#f2f2f2}
@@ -420,7 +424,7 @@ function openCase(i){
     gsap.timeline().to(caseEl,{opacity:0,duration:.35,ease:E.hin}).call(()=>{fillCase(i);jumpTo(i)}).to(caseEl,{opacity:1,duration:.6,ease:E.hout});
     return; }
   if(panelOpen) closeAbout();
-  caseOpen=true; fillCase(i); jumpTo(i);
+  caseOpen=true; document.documentElement.classList.add('case-open'); fillCase(i); jumpTo(i);
   gsap.timeline()
     .set(caseEl,{display:"block",opacity:1})
     .fromTo(caseEl,{yPercent:100},{yPercent:0,duration:RM?.01:.95,ease:E.page},0)
@@ -432,7 +436,7 @@ function openCase(i){
   caseEl.focus({preventScroll:true});
 }
 function closeCase(){
-  if(!caseOpen) return; caseOpen=false;
+  if(!caseOpen) return; caseOpen=false; document.documentElement.classList.remove('case-open');
   gsap.timeline()
     .to(caseEl,{yPercent:100,duration:RM?.01:.85,ease:E.page},0)
     .to(".stage",{y:0,duration:RM?.01:.85,ease:E.page},0)
@@ -443,6 +447,14 @@ const route=()=>{ const i=projects.findIndex(p=>p.slug===location.hash.slice(1))
 function leaveCase(){ try{ history.pushState(null,"",location.pathname+location.search) }catch(_){ location.hash="" } closeCase(); }
 addEventListener("hashchange",route);
 $("#closeCase").onclick=leaveCase;
+/* logo Marie Huguet : retour à l'accueil sur le projet 01 */
+function goHome(){
+  if(caseOpen) leaveCase();
+  if(panelOpen) closeAbout();
+  if(S.mode==="strip"){ jumpTo(0); setMode("full"); }
+  else if(S.i!==0){ if(S.busy) setTimeout(()=>go(0,-1),1200); else go(0,-1); }
+}
+$("#home").addEventListener("click",e=>{ e.preventDefault(); goHome(); });
 
 /* ===== SPLIT EN LIGNES + RÉVÉLATION ===== */
 const PRESET={display:{d:1.3,line:.11,word:.03,max:.6},lead:{d:1.15,line:.09,word:.012,max:.55},body:{d:1,line:.075,word:.006,max:.45},small:{d:.8,line:.05,word:0,max:.25}};
@@ -462,13 +474,13 @@ $$(".split",panel).forEach(split);
 gsap.set(sheet,{xPercent:100}); gsap.set(".w>span",{yPercent:100});
 const ptl=gsap.timeline({paused:true,onReverseComplete:()=>gsap.set(panel,{display:"none"})})
   .set(panel,{display:"block"},0)
-  .fromTo(panel,{backgroundColor:"rgba(0,0,0,0)"},{backgroundColor:"rgba(0,0,0,.5)",duration:.5,ease:E.hin},0)
+  .fromTo(panel,{backgroundColor:"rgba(0,0,0,0)"},{backgroundColor:"rgba(0,0,0,.6)",duration:.5,ease:E.hin},0)
   .fromTo(sheet,{xPercent:100},{xPercent:0,duration:RM?.01:.95,ease:E.page},0)
   .fromTo(".sheet .br",{width:"0%"},{width:"100%",duration:1,ease:E.line},.5);
-function openAbout(){ if(panelOpen) return; panelOpen=true; ptl.timeScale(1).play();
+function openAbout(){ if(panelOpen) return; panelOpen=true; document.documentElement.classList.add('about-open'); ptl.timeScale(1).play();
   $$(".split",panel).forEach((el,i)=>reveal(el,el.dataset.kind||"body",.45+Math.min(i*.05,.3)));
   sheet.focus({preventScroll:true}); }
-function closeAbout(){ if(!panelOpen) return; panelOpen=false; ptl.timeScale(1.6).reverse(); $("#openAbout").focus({preventScroll:true}); }
+function closeAbout(){ if(!panelOpen) return; panelOpen=false; document.documentElement.classList.remove('about-open'); ptl.timeScale(1.6).reverse(); $("#openAbout").focus({preventScroll:true}); }
 $("#openAbout").onclick=openAbout; $("#closeAbout").onclick=closeAbout;
 panel.addEventListener("click",e=>{ if(e.target===panel) closeAbout() });
 
