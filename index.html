@@ -6,7 +6,7 @@
 <title>Starter portfolio motion</title>
 <meta name="claude:search" content="Starter kit de portfolio de studio de design, sombre et typographique : loader avec compteur, slider plein écran de projets avec parallaxe inversée, mode index en bande, panneau latéral, curseur personnalisé et liens à texte roulant. Animations GSAP avec courbes personnalisées. Base de travail de type site portfolio Webflow.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ===== TOKENS (voir DESIGN-SYSTEM.md) ===== */
 :root{
@@ -161,8 +161,33 @@ footer .hin{transform:translateY(100%)}
 .case{position:fixed;inset:0;z-index:60;display:none;background:#fff;color:#111;overflow-y:auto;overscroll-behavior:contain}
 .case-bar{position:fixed;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;padding:var(--margin);color:#fff;mix-blend-mode:difference;pointer-events:none}
 .case-bar>*{pointer-events:auto}
-.case figure{margin:0 auto;width:min(100%,1200px)}
-.case img{display:block;width:100%;height:auto;min-height:60vh;background:#f2f2f2}
+.lp-fallback{margin:0 auto;width:min(100%,1200px)}
+.lp-fallback img{display:block;width:100%;height:auto;min-height:60vh;background:#f2f2f2}
+/* page projet construite (fidèle aux planches) */
+.lp{--g:clamp(10px,1.3vw,20px);font-family:var(--font);color:#111;letter-spacing:-.01em}
+.lp-hero{position:relative}
+.lp-ph{position:relative;overflow:hidden;width:100%;aspect-ratio:16/9;max-height:100svh;background:#111}
+.lp-ph img{display:block;width:100%;height:115%;object-fit:cover;will-change:transform}
+.lp-tags{position:absolute;right:var(--g);bottom:var(--g);color:#fff;font-size:clamp(14px,1.7vw,28px);letter-spacing:-.03em;text-shadow:0 1px 10px #0007}
+.lp-logo{position:absolute;left:var(--g);bottom:calc(min(52vw,760px)*-.095);width:min(52%,760px);z-index:2}
+.lp-logo img{display:block;width:100%;height:auto}
+.lp-year{display:flex;flex-direction:column;align-items:flex-end;padding:var(--g) var(--g) 0}
+.lp-year b{font-size:clamp(56px,9vw,150px);font-weight:700;letter-spacing:-.065em;line-height:.85}
+.lp-year span{font-size:clamp(14px,1.3vw,21px);letter-spacing:-.03em;margin-top:.25em}
+.lp-info{display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--g);padding:clamp(56px,9vw,150px) var(--g) 0}
+.lp-label{font-size:clamp(12px,1vw,15px);font-weight:500;text-transform:uppercase;letter-spacing:-.01em;display:flex;align-items:center;gap:.7em;margin-bottom:1.5em}
+.lp-label::before{content:"";flex:none;width:.5em;height:.5em;border-radius:50%;background:currentColor}
+.lp p{font-size:clamp(15px,1.15vw,19px);line-height:1.22;letter-spacing:-.025em;max-width:32em}
+.lp p+p{margin-top:1em}
+.lp-head{font-size:clamp(30px,4.2vw,70px);font-weight:700;letter-spacing:-.05em;line-height:1.02;padding:clamp(80px,12vw,200px) var(--g) clamp(12px,1.4vw,22px);max-width:16em}
+.lp-sec{display:grid;gap:var(--g);padding:0 var(--g) var(--g);align-items:start}
+.lp-col{display:flex;flex-direction:column;gap:var(--g);position:relative}
+.lp-img{overflow:hidden;margin:0}
+.lp-img img{display:block;width:100%;height:auto}
+.lp-img.crop img{height:100%;object-fit:cover}
+.lp-txt{padding:clamp(18px,2.2vw,36px) clamp(6px,1.4vw,24px) clamp(26px,3.2vw,52px)}
+.lp-sticker{position:absolute;z-index:3;pointer-events:none;height:auto}
+@media(max-width:760px){.lp-sec{grid-template-columns:1fr!important}.lp-info{grid-template-columns:1fr}.lp-img{margin-left:0!important}.lp-logo{width:72%;bottom:-6.8vw}.lp-tags{bottom:auto;top:calc(var(--g)*3.2);font-size:13px}.lp-sticker{display:none}}
 .case-next{display:flex;flex-direction:column;justify-content:flex-end;gap:.6em;min-height:70vh;padding:var(--margin) var(--margin) clamp(40px,8vh,80px);background:var(--black);color:var(--white)}
 .case-next .big{font-size:clamp(48px,12vw,200px);line-height:.85;letter-spacing:var(--ls-xl);font-weight:400}
 .cursor .lbl{position:absolute;left:18px;top:-.6em;white-space:nowrap;font-size:var(--fs-num);letter-spacing:var(--ls-num);opacity:0}
@@ -172,7 +197,7 @@ footer .hin{transform:translateY(100%)}
     <button class="roll" data-roll id="closeCase"><span class="m"><span>[Fermer]</span></span></button>
     <span id="caseName"></span>
   </div>
-  <figure><img id="caseImg" alt="" decoding="async"></figure>
+  <div id="caseBody"></div>
   <a class="case-next" id="caseNext" href="#"><span class="num">Projet suivant <span id="caseNextNum"></span></span><span class="big" id="caseNextName"></span></a>
 </div>
 
@@ -189,6 +214,7 @@ html:not(.touch) *{cursor:none!important}
   <a class="roll" data-roll href="https://www.linkedin.com/in/marie-huguet-960896302?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener"><span class="m"><span class="hin">LinkedIn</span></span></a>
 </footer>
 
+<script src="projets/pages.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
 <script>
@@ -330,10 +356,57 @@ function jumpTo(i){
 $("#cards").addEventListener("click",e=>{ const b=e.target.closest("[data-i]"); if(!b) return; location.hash=projects[+b.dataset.i].slug; });
 
 /* ===== PAGE PROJET ===== */
-const caseEl=$("#case"), caseImg=$("#caseImg"); let caseOpen=false, caseIdx=-1;
+const caseEl=$("#case"), caseBody=$("#caseBody"); let caseOpen=false, caseIdx=-1, caseIO=null;
+const PAGES=window.PAGES||{};
+/* construit la page projet à partir de projets/pages.js */
+function renderPage(p){
+  const d=p.dir;
+  const blk=b=> b.img
+    ? `<figure class="lp-img${b.ratio?' crop':''}" style="${b.inset?`margin-left:${b.inset};`:''}${b.ratio?`aspect-ratio:${b.ratio};`:''}"><img src="${d+b.img}" alt="${b.alt||''}" decoding="async"></figure>`
+    : b.sticker ? `<img class="lp-sticker" src="${d+b.sticker}" alt="" style="${b.style||''}">`
+    : `<div class="lp-txt rv"><h3 class="lp-label">${b.label}</h3>${b.text.map(t=>`<p>${t}</p>`).join("")}</div>`;
+  return `<article class="lp">
+    <header class="lp-hero">
+      <div class="lp-ph"><img src="${d+p.hero}" alt="${p.heroAlt||''}" decoding="async"></div>
+      ${p.logo?`<div class="lp-logo"><img src="${d+p.logo}" alt="${p.logoAlt||''}"></div>`:''}
+      <p class="lp-tags">${p.tags}</p>
+    </header>
+    <div class="lp-year rv"><b>${p.year}</b><span>${p.level}</span></div>
+    <div class="lp-info rv"><span></span>
+      <div><h3 class="lp-label">Brief</h3>${p.brief.map(t=>`<p>${t}</p>`).join("")}</div>
+      <div><h3 class="lp-label">Délivrables</h3>${p.deliverables.map(t=>`<p style="margin:0">${t}</p>`).join("")}</div>
+    </div>
+    <h2 class="lp-head rv">${p.headline}</h2>
+    ${p.sections.map(s=>`<section class="lp-sec" style="grid-template-columns:${s.cols||'1fr 1fr'}">
+      <div class="lp-col">${s.left.map(blk).join("")}</div>
+      <div class="lp-col">${s.right.map(blk).join("")}</div>
+    </section>`).join("")}
+  </article>`;
+}
+/* révélations au défilement dans la page projet */
+function armReveals(){
+  if(caseIO) caseIO.disconnect();
+  const imgsEl=$$(".lp-img",caseBody), txt=$$(".rv",caseBody);
+  if(RM) return;
+  gsap.set(imgsEl,{clipPath:"inset(100% 0% 0% 0%)"}); gsap.set(imgsEl.map(f=>f.firstElementChild),{scale:1.15});
+  gsap.set(txt,{y:40,opacity:0});
+  caseIO=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting) return; caseIO.unobserve(e.target); const t=e.target;
+    if(t.classList.contains("lp-img")){
+      gsap.to(t,{clipPath:"inset(0% 0% 0% 0%)",duration:1.3,ease:E.reveal});
+      gsap.to(t.firstElementChild,{scale:1,duration:1.6,ease:E.reveal});
+    } else gsap.to(t,{y:0,opacity:1,duration:1.1,ease:E.reveal});
+  }),{root:caseEl,rootMargin:"0px 0px -8% 0px"});
+  [...imgsEl,...txt].forEach(el=>caseIO.observe(el));
+}
+/* légère parallaxe de l'image d'en-tête */
+caseEl.addEventListener("scroll",()=>{ const h=$(".lp-ph img",caseBody); if(h&&!RM) gsap.set(h,{y:caseEl.scrollTop*.25-0}); },{passive:true});
 function fillCase(i){
   const p=projects[i], n=projects[(i+1)%projects.length];
-  caseIdx=i; caseImg.src=p.page; caseImg.alt=`Présentation du projet ${p.name}`;
+  caseIdx=i;
+  const pg=PAGES[p.slug];
+  caseBody.innerHTML = pg ? renderPage(pg) : `<figure class="lp-fallback"><img src="${p.page}" alt="Présentation du projet ${p.name}" decoding="async"></figure>`;
+  armReveals();
   $("#caseName").textContent=`(0${i+1}) ${p.name}`;
   $("#caseNextNum").textContent=`(0${(i+1)%projects.length+1})`;
   $("#caseNextName").textContent=n.name; $("#caseNext").href="#"+n.slug;
@@ -349,7 +422,10 @@ function openCase(i){
     .set(caseEl,{display:"block",opacity:1})
     .fromTo(caseEl,{yPercent:100},{yPercent:0,duration:RM?.01:.95,ease:E.page},0)
     .to(".stage",{y:-110,duration:RM?.01:.95,ease:E.page},0)
-    .fromTo(caseImg,{y:120},{y:0,duration:RM?.01:1.1,ease:E.reveal},.25);
+    .fromTo(caseBody,{y:120},{y:0,duration:RM?.01:1.1,ease:E.reveal},.25)
+    .fromTo(".lp-ph img",{scale:1.2},{scale:1,duration:RM?.01:1.6,ease:E.reveal},.15)
+    .fromTo(".lp-logo",{yPercent:60,opacity:0},{yPercent:0,opacity:1,duration:RM?.01:1.2,ease:E.reveal},.55)
+    .fromTo(".lp-tags",{y:20,opacity:0},{y:0,opacity:1,duration:RM?.01:1,ease:E.reveal},.7);
   caseEl.focus({preventScroll:true});
 }
 function closeCase(){
