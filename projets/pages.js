@@ -7,9 +7,11 @@
      { img: "chemin.jpg", alt: "…", ratio: 0.89, inset: "30%" }
          ratio : recadre l'image (largeur / hauteur), sinon format d'origine
          inset : retrait à gauche (comme l'image décalée sur la planche)
+         pos   : cadrage de l'image recadrée, ex. "left" ou "50% 30%"
      { label: "Intention", text: ["paragraphe", "paragraphe"] }
          <b>…</b> pour le gras
      { sticker: "chemin.svg", style: "left:…;top:…;width:…;rotate:…" }
+   `logoStyle` : taille / position du logo d'en-tête (CSS)
    `cols` : largeur des deux colonnes, ex. "1fr 1fr" ou "2fr 3fr"
    ===================================================================== */
 window.PAGES = {
@@ -95,6 +97,9 @@ window.PAGES = {
     dir: "projets/nivea/",
     hero: "hero.jpg",
     heroAlt: "Pot Nivea Creme en bulle devant le texte « Nouvelle édition limitée »",
+    logo: "logo.svg",
+    logoAlt: "Nivea Creme",
+    logoStyle: "width:min(23%,340px);bottom:calc(min(23vw,340px)*-.38)",
     tags: "Branding | Motion | Pack",
     year: "2026",
     level: "Bachelor - 3ème année",
@@ -123,6 +128,7 @@ window.PAGES = {
         cols: "1fr 1fr",
         left: [
           { img: "affiches.jpg", alt: "Trois affiches Nivea en bulle dans un escalier de métro" },
+          { img: "affiches.jpg", alt: "Trois affiches Nivea en bulle dans un escalier de métro" },
           { img: "pack.jpg", alt: "Packaging Nivea Creme multi-usages édition limitée et son pot" },
           { label: "Supports", text: [
             "La campagne print reprend l’idée du “fisheye”, un angle de prise de vue très tendance sur les réseaux sociaux, pour attirer la Gen Z avec des tendances qui leur parlent, tout en ramenant cette dimension de bulle de protection, où chaque individu est dans sa propre bulle, sa salle de bain du quotidien."
@@ -139,6 +145,49 @@ window.PAGES = {
             "L’habillage du pot reprend des reflets de bulle pour le représenter lui-même comme une protection. De plus, il y a un porte-clé bulle vendu avec la version petite du pot, qui transforme la crème en accessoire du quotidien pour la Gen Z."
           ]},
           { img: "plv.jpg", alt: "Stand PLV Nivea en magasin avec des bulles portraits" }
+        ]
+      }
+    ]
+  },
+  "y2k-reloaded": {
+    dir: "projets/y2k/",
+    hero: "hero.jpg",
+    heroAlt: "Pieds en Converse Y2K Reloaded brûlées dans l’eau, sur un sol carrelé",
+    tags: "Branding",
+    year: "2025",
+    level: "3ème année",
+    brief: [
+      "Création d’une édition limitée de la Chuck Taylor de Converse inspirée d’une sous-culture des années 2000, ciblant la Gen Z urbaine et répondant au phénomène social de la nostalgie Y2K."
+    ],
+    deliverables: ["Logo - Habillage Chaussure - Dépliant - Affiche"],
+    headline: "La Chuck Taylor comme représentation de la rage de la sous-culture Emo.",
+    sections: [
+      {
+        cols: "1fr 1fr",
+        left: [
+          { img: "mockup.jpg", alt: "Paire de Chuck Taylor Y2K Reloaded aux motifs brûlés sur fond sombre", ratio: 1.31 }
+        ],
+        right: [
+          { img: "logo-mur.jpg", alt: "Logo Y2K Reloaded brûlé sur un mur de béton", ratio: 1.35 }
+        ]
+      },
+      {
+        cols: "1fr 1fr",
+        left: [
+          { label: "Intention", text: [
+            "Mon choix de sous-culture s’est porté vers les <b>Emos</b>, qui résonne beaucoup avec la Gen Z, une génération qui libère ses émotions et sa rage plus que les anciennes.",
+            "Je suis donc partie sur le concept de la <b>catharsis</b>, la <b>libération des émotions</b>, parmi lesquelles j’ai choisi la rage. Cette <b>rage</b> représente la rébellion de la Gen Z."
+          ]},
+          { img: "depliant.jpg", alt: "Dépliant « Unleash your Rage » Converse tenu en main", ratio: 1.41, pos: "left" },
+          { label: "Supports", text: [
+            "Sur la chaussure, les émotions sont amplifiées et libérées par l’écriture, représentée à l’intérieur des trous.",
+            "Les textes, <b>Spleens</b> de Baudelaire dans Les Fleurs du Mal, sont révélés par des trous brûlés qui laissent également apparaître le logo. C’est le symbole de la libération du mal-être de la Gen Z, qui peut s’identifier à cette paire.",
+            "Le logo est représenté sous forme de <b>brûlure</b>, pour reprendre le concept de la catharsis. La typographie est tranchante et semble vouloir <b>se libérer des codes</b>, tout comme la cible.",
+            "L’affiche est conçue pour la devanture du Citadium de Caumartin. Elle représente l’action de la chaussure en train d’être brûlée. Cela approfondit ce sentiment de <b>libération de la rage</b> qui se dégage de la chaussure."
+          ]}
+        ],
+        right: [
+          { img: "citadium.jpg", alt: "Affiche Y2K Reloaded en feu sur la façade du Citadium Caumartin", ratio: 0.533 }
         ]
       }
     ]

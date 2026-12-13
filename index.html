@@ -215,7 +215,7 @@ html:not(.touch) *{cursor:none!important}
   <a class="roll" data-roll href="https://www.linkedin.com/in/marie-huguet-960896302?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener"><span class="m"><span class="hin">LinkedIn</span></span></a>
 </footer>
 
-<script src="projets/pages.js?v=202612131556"></script>
+<script src="projets/pages.js?v=202612131604"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
 <script>
@@ -363,13 +363,13 @@ const PAGES=window.PAGES||{};
 function renderPage(p){
   const d=p.dir;
   const blk=b=> b.img
-    ? `<figure class="lp-img${b.ratio?' crop':''}" style="${b.inset?`margin-left:${b.inset};`:''}${b.ratio?`aspect-ratio:${b.ratio};`:''}"><img src="${d+b.img}" alt="${b.alt||''}" decoding="async"></figure>`
+    ? `<figure class="lp-img${b.ratio?' crop':''}" style="${b.inset?`margin-left:${b.inset};`:''}${b.ratio?`aspect-ratio:${b.ratio};`:''}"><img src="${d+b.img}" alt="${b.alt||''}" decoding="async"${b.pos?` style="object-position:${b.pos}"`:''}></figure>`
     : b.sticker ? `<img class="lp-sticker" src="${d+b.sticker}" alt="" style="${b.style||''}">`
     : `<div class="lp-txt rv"><h3 class="lp-label">${b.label}</h3>${b.text.map(t=>`<p>${t}</p>`).join("")}</div>`;
   return `<article class="lp">
     <header class="lp-hero">
       <div class="lp-ph"><img src="${d+p.hero}" alt="${p.heroAlt||''}" decoding="async"></div>
-      ${p.logo?`<div class="lp-logo"><img src="${d+p.logo}" alt="${p.logoAlt||''}"></div>`:''}
+      ${p.logo?`<div class="lp-logo" style="${p.logoStyle||''}"><img src="${d+p.logo}" alt="${p.logoAlt||''}"></div>`:''}
       <p class="lp-tags">${p.tags}</p>
     </header>
     <div class="lp-year rv"><b>${p.year}</b><span>${p.level}</span></div>
