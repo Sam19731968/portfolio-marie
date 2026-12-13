@@ -57,8 +57,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 header{position:fixed;inset:0 0 auto;z-index:70;display:flex;justify-content:flex-end;align-items:flex-start;gap:max(var(--margin),4vw);padding:var(--margin);text-align:right}
 header .nav-col{align-items:flex-end}
 .brand{margin-right:auto;text-align:left;font-weight:700;font-size:clamp(17px,1.9vw,26px);letter-spacing:-.03em}
-html.case-open header{mix-blend-mode:difference}
-html.about-open header{mix-blend-mode:normal}
+header{transition:color .4s var(--e-out)}
+html.case-open header{text-shadow:0 1px 12px #0005}
+html.case-open.on-white:not(.about-open) header{color:#111;text-shadow:none}
 .logo svg{width:clamp(28px,3.4vw,44px);height:auto;display:block}
 .nav-col{display:flex;flex-direction:column;gap:.1em}
 .roll{display:inline-flex;align-items:flex-start;gap:.25em;width:max-content}
@@ -163,7 +164,8 @@ footer .hin{transform:translateY(100%)}
 <style>
 .open{position:absolute;inset:0;z-index:2;display:block}
 .case{position:fixed;inset:0;z-index:60;display:none;background:#fff;color:#111;overflow-y:auto;overscroll-behavior:contain}
-.case-bar{position:fixed;top:clamp(58px,5.4vw,84px);left:0;right:0;z-index:2;display:flex;justify-content:space-between;padding:var(--margin);color:#fff;mix-blend-mode:difference;pointer-events:none}
+.case-bar{position:fixed;top:clamp(58px,5.4vw,84px);left:0;right:0;z-index:2;display:flex;justify-content:space-between;padding:var(--margin);color:#fff;text-shadow:0 1px 12px #0005;pointer-events:none;transition:color .4s var(--e-out)}
+html.on-white .case-bar{color:#111;text-shadow:none}
 .case-bar>*{pointer-events:auto}
 .lp-fallback{margin:0 auto;width:min(100%,1200px)}
 .lp-fallback img{display:block;width:100%;height:auto;min-height:60vh;background:#f2f2f2}
@@ -407,13 +409,15 @@ function armReveals(){
   [...imgsEl,...txt].forEach(el=>caseIO.observe(el));
 }
 /* légère parallaxe de l'image d'en-tête */
+const setTone=()=>{ const ph=$(".lp-ph",caseBody); const lim=ph?ph.offsetHeight-90:40; document.documentElement.classList.toggle("on-white", caseOpen && caseEl.scrollTop>lim); };
+caseEl.addEventListener("scroll",setTone,{passive:true});
 caseEl.addEventListener("scroll",()=>{ const h=$(".lp-ph img",caseBody); if(h&&!RM) gsap.set(h,{y:caseEl.scrollTop*.25-0}); },{passive:true});
 function fillCase(i){
   const p=projects[i], n=projects[(i+1)%projects.length];
   caseIdx=i;
   const pg=PAGES[p.slug];
   caseBody.innerHTML = pg ? renderPage(pg) : `<figure class="lp-fallback"><img src="${p.page}" alt="Présentation du projet ${p.name}" decoding="async"></figure>`;
-  armReveals();
+  armReveals(); setTimeout(setTone,0);
   $("#caseName").textContent=`(0${i+1}) ${p.name}`;
   $("#caseNextNum").textContent=`(0${(i+1)%projects.length+1})`;
   $("#caseNextName").textContent=n.name; $("#caseNext").href="#"+n.slug;
@@ -436,7 +440,7 @@ function openCase(i){
   caseEl.focus({preventScroll:true});
 }
 function closeCase(){
-  if(!caseOpen) return; caseOpen=false; document.documentElement.classList.remove('case-open');
+  if(!caseOpen) return; caseOpen=false; document.documentElement.classList.remove('case-open','on-white');
   gsap.timeline()
     .to(caseEl,{yPercent:100,duration:RM?.01:.85,ease:E.page},0)
     .to(".stage",{y:0,duration:RM?.01:.85,ease:E.page},0)
