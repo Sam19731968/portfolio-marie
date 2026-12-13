@@ -304,7 +304,7 @@ window.PAGES = {
       {
         cols: "1fr",
         left: [
-          { img: "hero.jpg", alt: "Image de la vidéo lyrics Megatron : logo vert et barre de chargement sur du code" }
+          { video: "clip.mp4", poster: "hero.jpg", ratio: 1.778, alt: "Vidéo lyrics motion Megatron" }
         ],
         right: []
       }
