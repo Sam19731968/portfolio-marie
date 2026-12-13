@@ -27,3 +27,7 @@ Dans `index.html`, le tableau `projects` (en haut du script) contient le nom, l'
 ## Mise en ligne avec GitHub Pages
 
 Settings → Pages → Source : « Deploy from a branch », branche `main`, dossier `/ (root)`.
+
+## Téléphone
+
+Le site s'adapte automatiquement sous 760 px de large : header compact, boutons Précédent/Suivant en bas, swipe pour changer de projet, pages projets sur une colonne, logos agrandis (variable `--lm`).

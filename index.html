@@ -68,7 +68,12 @@ header{transition:color .4s var(--e-out),background-color .4s var(--e-out)}
 .clock{justify-self:end;display:flex;gap:.4em;align-items:baseline}
 .clock i{width:.45em;height:.45em;border-radius:50%;background:var(--white);display:inline-block;transform:translateY(-.1em)}
 header .hin{transform:translateY(100%)}
-@media(max-width:760px){header{gap:6vw}}
+@media(max-width:760px){
+  header{gap:4vw;align-items:flex-start;padding:12px}
+  .brand{font-size:17px}
+  header .nav-col{font-size:11px}
+}
+@media(max-width:400px){header .nav-col a:first-child{letter-spacing:0}}
 </style>
 <header>
   <a class="brand roll" data-roll href="#" id="home" aria-label="Marie Huguet – retour à l’accueil"><span class="m"><span class="hin">Marie Huguet</span></span></a>
@@ -170,6 +175,7 @@ footer .hin{transform:translateY(100%)}
 .lp-ph img{display:block;width:100%;height:115%;object-fit:cover;will-change:transform}
 .lp-tags{position:absolute;right:var(--g);bottom:var(--g);color:#fff;font-size:clamp(14px,1.7vw,28px);letter-spacing:-.03em;text-shadow:0 1px 10px #0007}
 .lp-logo{position:absolute;left:var(--g);bottom:calc(min(52vw,760px)*-.095);width:min(52%,760px);z-index:2}
+.lp-logo{--lm:1}
 .lp-logo img{display:block;width:100%;height:auto}
 .lp-logotxt{font-family:"Bodoni Moda","Didot","Bodoni 72",serif;font-weight:500;line-height:1;text-box:trim-both cap alphabetic;letter-spacing:-.035em;color:#000;white-space:nowrap}
 @supports not (text-box:trim-both cap alphabetic){.lp-logotxt{line-height:.72;margin-bottom:-.035em}}
@@ -196,7 +202,7 @@ footer .hin{transform:translateY(100%)}
 .lp-video.playing .lp-play{display:none}
 .lp-txt{padding:clamp(18px,2.2vw,36px) clamp(6px,1.4vw,24px) clamp(26px,3.2vw,52px)}
 .lp-sticker{position:absolute;z-index:3;pointer-events:none;height:auto}
-@media(max-width:760px){.lp-sec{grid-template-columns:1fr!important}.lp-info{grid-template-columns:1fr}.lp-img{margin-left:0!important}.lp-logo{width:72%;bottom:-6.8vw}.lp-tags{bottom:auto;top:calc(var(--g)*3.2);font-size:13px}.lp-sticker{display:none}}
+@media(max-width:760px){.lp-sec{grid-template-columns:1fr!important}.lp-info{grid-template-columns:1fr}.lp-img{margin-left:0!important}.lp-logo{width:72%;bottom:-6.8vw}.lp-tags{font-size:13px;max-width:60%;text-align:right}.lp-extra{justify-self:start}.lp-year{padding-top:calc(var(--g) + 4vw)}.lp-info{padding-top:56px;gap:28px}.lp-head{padding-top:72px;font-size:30px}.case-next .big{font-size:56px}.lp-sticker{display:none}}
 .case-next{display:flex;flex-direction:column;justify-content:flex-end;gap:.6em;min-height:70vh;padding:var(--margin) var(--margin) clamp(40px,8vh,80px);background:var(--black);color:var(--white)}
 .case-next .big{font-size:clamp(48px,12vw,200px);line-height:.85;letter-spacing:var(--ls-xl);font-weight:400}
 .cursor .lbl{position:absolute;left:18px;top:-.6em;white-space:nowrap;font-size:var(--fs-num);letter-spacing:var(--ls-num);opacity:0}
@@ -219,7 +225,21 @@ html:not(.touch) *{cursor:none!important}
   <a class="roll" data-roll href="https://www.linkedin.com/in/marie-huguet-960896302?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener"><span class="m"><span class="hin">LinkedIn</span></span></a>
 </footer>
 
-<script src="projets/pages.js?v=202612131731"></script>
+<style>
+@media(max-width:760px){
+  .ctrl{top:auto;bottom:clamp(120px,18vh,160px);transform:none}
+  .strip{padding-bottom:clamp(70px,12vh,110px)}
+  .card{width:62vw}
+  .sheet{padding:calc(var(--margin)*2) 18px 40px}
+  .sheet .close{top:64px}
+  .sheet h3{margin-top:110px;font-size:40px}
+  .sheet dl{grid-template-columns:1fr 1fr}
+  .sheet dl>div:first-child{grid-row:span 2}
+  .lp-tags{top:64px;bottom:auto}
+  .lp-logo{--lm:1.7}
+}
+</style>
+<script src="projets/pages.js?v=202612131742"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
 <script>
