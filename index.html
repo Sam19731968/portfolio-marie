@@ -42,10 +42,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 <style>
 .loader{position:fixed;inset:0;z-index:50;background:var(--black);display:grid;place-items:center;padding:var(--margin)}
 .loader .count span{transform:translateY(100%)}
-.loader .count{display:flex;gap:.4em}
+.loader .count{display:flex;gap:.45em;color:#fff;font:500 clamp(15px,1.25vw,19px)/1.2 var(--font);letter-spacing:.02em}
+.loader .count b{font-weight:500;font-variant-numeric:tabular-nums}
 </style>
 <div class="loader" aria-hidden="true">
-  <div class="count"><span class="m"><span class="num">Chargement</span></span><span class="m"><span class="num" id="cnt">0</span></span></div>
+  <div class="count"><span class="m"><span>Chargement</span></span><span class="m"><span><b id="cnt">0</b>%</span></span></div>
 </div>
 
 <!-- ===== HEADER ===== -->
@@ -144,16 +145,15 @@ footer .hin{transform:translateY(100%)}
 <div class="panel" id="panel" role="dialog" aria-modal="true" aria-label="À propos">
   <div class="sheet" id="sheet" tabindex="-1">
     <button class="close roll" data-roll id="closeAbout"><span class="m"><span>[Fermer]</span></span></button>
-    <h3 class="split" data-kind="lead">Un studio indépendant qui construit des marques par le mouvement.</h3>
-    <p class="body split">Identités, systèmes typographiques et sites éditoriaux pour des marques culturelles et sportives. Chaque projet part d’une idée simple, puis se décline jusqu’au moindre détail d’interaction.</p>
-    <p class="body split">Ce panneau sert de gabarit pour une page projet : remplacez les textes, gardez la mécanique de révélation ligne par ligne.</p>
+    <h3 class="split" data-kind="lead">À propos</h3>
+    <p class="body split">Bonjour, je m’appelle Marie Huguet, je suis diplômée d’un Bachelor en Direction Artistique et Graphisme, actuellement en M1 à l’école Condé.</p>
+    <p class="body split">Pour moi, le design graphique est un moyen de transmettre un message/une émotion, qui s’adapte à chaque cœur de cible. Mon portfolio est le reflet de ma curiosité, avec un univers distinct pour chaque projet.</p>
     <div class="br"></div>
     <dl>
-      <div><dt class="split" data-kind="small">Services</dt><dd class="split" data-kind="small">Identité, direction artistique, web</dd></div>
-      <div><dt class="split" data-kind="small">Basé à</dt><dd class="split" data-kind="small">Paris</dd></div>
-      <div><dt class="split" data-kind="small">Contact</dt><dd class="split" data-kind="small">marie.hgt.1406@gmail.com</dd></div>
+      <div><dt class="split" data-kind="small">Compétences logiciels</dt><dd class="split" data-kind="small">Photoshop</dd><dd class="split" data-kind="small">Illustrator</dd><dd class="split" data-kind="small">InDesign</dd><dd class="split" data-kind="small">After Effects</dd><dd class="split" data-kind="small">Premiere Pro</dd><dd class="split" data-kind="small">Figma</dd><dd class="split" data-kind="small">Framer</dd><dd class="split" data-kind="small">Capcut</dd></div>
+      <div><dt class="split" data-kind="small">Contact</dt><dd class="split" data-kind="small">marie.hgt.1406@gmail.com</dd><dd class="split" data-kind="small">+33 7 66 06 25 69</dd></div>
+      <div><dt class="split" data-kind="small">Basée à</dt><dd class="split" data-kind="small">Paris 9ème</dd></div>
     </dl>
-    <p class="sample">Contenu d’exemple : studio, projets et coordonnées sont fictifs.</p>
   </div>
 </div>
 
