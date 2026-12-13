@@ -7,6 +7,7 @@ Site portfolio en une page, animé avec GSAP : loader avec compteur, slider plei
 ```
 index.html          page complète (HTML, CSS et JS dans un seul fichier)
 img/01.jpg … 07.jpg visuels des projets, dans l'ordre du slider
+projets/01.jpg … 07.jpg pages de présentation de chaque projet
 DESIGN-SYSTEM.md    couleurs, typographie, espacements, courbes et détail des animations
 ```
 
@@ -21,7 +22,7 @@ python3 -m http.server 8000
 
 ## Modifier les projets
 
-Dans `index.html`, le tableau `projects` (en haut du script) contient le nom et l'image de chaque projet. Ajoute ou retire une ligne pour changer le nombre de projets.
+Dans `index.html`, le tableau `projects` (en haut du script) contient le nom, l'adresse (`slug`, utilisée dans le lien `#nom-du-projet`), l'image du slider et la page de présentation de chaque projet. Ajoute ou retire une ligne pour changer le nombre de projets.
 
 ## Mise en ligne avec GitHub Pages
 
