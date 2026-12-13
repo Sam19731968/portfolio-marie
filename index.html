@@ -175,7 +175,8 @@ footer .hin{transform:translateY(100%)}
 .lp-tags{position:absolute;right:var(--g);bottom:var(--g);color:#fff;font-size:clamp(14px,1.7vw,28px);letter-spacing:-.03em;text-shadow:0 1px 10px #0007}
 .lp-logo{position:absolute;left:var(--g);bottom:calc(min(52vw,760px)*-.095);width:min(52%,760px);z-index:2}
 .lp-logo img{display:block;width:100%;height:auto}
-.lp-logotxt{font-family:"Bodoni Moda","Didot","Bodoni 72",serif;font-weight:500;line-height:.8;letter-spacing:-.035em;color:#000;white-space:nowrap}
+.lp-logotxt{font-family:"Bodoni Moda","Didot","Bodoni 72",serif;font-weight:500;line-height:1;text-box:trim-both cap alphabetic;letter-spacing:-.035em;color:#000;white-space:nowrap}
+@supports not (text-box:trim-both cap alphabetic){.lp-logotxt{line-height:.72;margin-bottom:-.035em}}
 .lp-year{display:flex;flex-direction:column;align-items:flex-end;padding:var(--g) var(--g) 0}
 .lp-year b{font-size:clamp(56px,9vw,150px);font-weight:700;letter-spacing:-.065em;line-height:.85}
 .lp-year span{font-size:clamp(14px,1.3vw,21px);letter-spacing:-.03em;margin-top:.25em}
@@ -216,7 +217,7 @@ html:not(.touch) *{cursor:none!important}
   <a class="roll" data-roll href="https://www.linkedin.com/in/marie-huguet-960896302?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener"><span class="m"><span class="hin">LinkedIn</span></span></a>
 </footer>
 
-<script src="projets/pages.js?v=202612131618"></script>
+<script src="projets/pages.js?v=202612131659"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
 <script>

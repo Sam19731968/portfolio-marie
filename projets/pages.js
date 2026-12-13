@@ -38,7 +38,7 @@ window.PAGES = {
         cols: "1fr 1fr",
         left: [
           { img: "metro.jpg", alt: "Femme âgée vue de dessus portant le t-shirt Pantoufle Club" },
-          { sticker: "sticker-club.svg", style: "right:-9%;top:44%;width:26%;rotate:-8deg" },
+          { sticker: "sticker-club.svg", style: "right:-13%;top:41%;width:34%;rotate:-8deg" },
           { label: "Problématique", text: [
             "Aujourd’hui, l’isolement des personnes âgées constitue un enjeu social majeur qui ne cesse de s’accentuer. Selon le baromètre 2025 des Petits Frères des Pauvres, <b>2 millions de personnes âgées sont isolées</b> de leurs cercles familiaux et amicaux, soit une <b>augmentation de 120 %</b> en huit ans. Parmi elles, 750 000 se trouvent en situation de <b>« mort sociale »</b>.",
             "Parallèlement, les espaces festifs tendent à <b>cloisonner les générations</b>. Les soirées, les clubs et leurs codes de communication visuelle s’adressent principalement à un <b>public jeune</b>, laissant peu de place à la représentation et à l’inclusion des personnes âgées."
@@ -199,7 +199,7 @@ window.PAGES = {
     hero: "hero.jpg",
     heroAlt: "Mains tenant la couverture Vogue France « Hybrides ! » à l’envers sur un canapé orange",
     logoText: "VOGUE",
-    logoStyle: "width:auto;bottom:calc(-2.3vw);font-size:clamp(56px,10.6vw,190px)",
+    logoStyle: "width:auto;bottom:0;font-size:clamp(56px,10.6vw,190px);color:#fff",
     tags: "IA | Édition | Montage Photo",
     year: "2024",
     level: "2ème année - Workshop IA",
@@ -259,6 +259,9 @@ window.PAGES = {
     dir: "projets/f1/",
     hero: "hero.jpg",
     heroAlt: "Ordinateur portable affichant la landing page Formule 1 Ferrari, posé sur les genoux",
+    logo: "logo.png",
+    logoAlt: "Logo F1 redessiné",
+    logoStyle: "width:min(21%,320px);bottom:calc(min(21vw,320px)*-.277)",
     tags: "Webdesign",
     year: "2025",
     level: "3ème année",
