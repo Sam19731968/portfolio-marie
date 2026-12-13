@@ -176,10 +176,11 @@ footer .hin{transform:translateY(100%)}
 .lp-year span{font-size:clamp(14px,1.3vw,21px);letter-spacing:-.03em;margin-top:.25em}
 .lp-info{display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--g);padding:clamp(56px,9vw,150px) var(--g) 0}
 .lp-label{font-size:clamp(12px,1vw,15px);font-weight:500;text-transform:uppercase;letter-spacing:-.01em;display:flex;align-items:center;gap:.7em;margin-bottom:1.5em}
+.lp-extra{justify-self:center}.lp-extra .lp-label{text-decoration:underline;text-underline-offset:.25em;margin-bottom:.9em}
 .lp-label::before{content:"";flex:none;width:.5em;height:.5em;border-radius:50%;background:currentColor}
 .lp p{font-size:clamp(15px,1.15vw,19px);line-height:1.22;letter-spacing:-.025em;max-width:32em}
 .lp p+p{margin-top:1em}
-.lp-head{font-size:clamp(30px,4.2vw,70px);font-weight:700;letter-spacing:-.05em;line-height:1.02;padding:clamp(80px,12vw,200px) var(--g) clamp(12px,1.4vw,22px);max-width:16em}
+.lp-head{font-size:clamp(30px,4.2vw,70px);font-weight:700;letter-spacing:-.05em;line-height:1.02;padding:clamp(80px,12vw,200px) var(--g) clamp(12px,1.4vw,22px);max-width:16em;text-wrap:balance}
 .lp-sec{display:grid;gap:var(--g);padding:0 var(--g) var(--g);align-items:start}
 .lp-col{display:flex;flex-direction:column;gap:var(--g);position:relative}
 .lp-img{overflow:hidden;margin:0}
@@ -372,7 +373,7 @@ function renderPage(p){
       <p class="lp-tags">${p.tags}</p>
     </header>
     <div class="lp-year rv"><b>${p.year}</b><span>${p.level}</span></div>
-    <div class="lp-info rv"><span></span>
+    <div class="lp-info rv"><div class="lp-extra">${(p.extras||[]).map(t=>`<h3 class="lp-label">${t}</h3>`).join("")}</div>
       <div><h3 class="lp-label">Brief</h3>${p.brief.map(t=>`<p>${t}</p>`).join("")}</div>
       <div><h3 class="lp-label">Délivrables</h3>${p.deliverables.map(t=>`<p style="margin:0">${t}</p>`).join("")}</div>
     </div>

@@ -89,6 +89,59 @@ window.PAGES = {
         ]
       }
     ]
+  },
+
+  "nivea": {
+    dir: "projets/nivea/",
+    hero: "hero.jpg",
+    heroAlt: "Pot Nivea Creme en bulle devant le texte « Nouvelle édition limitée »",
+    tags: "Branding | Motion | Pack",
+    year: "2026",
+    level: "Bachelor - 3ème année",
+    extras: ["Charte graphique"],
+    brief: [
+      "La marque Nivea veut rajeunir son image et toucher une cible plus jeune, la Gen Z, en créant une édition limitée de son iconique pot bleu."
+    ],
+    deliverables: ["Logo - Habillage pot - Affiche Abribus - Annonce Presse (Pleine page + Quart de page) - Dépliant - PLV - Vidéo Motion Promotionnelle"],
+    headline: "Nivea, le nouveau symbole de protection, la safe place de la Gen Z.",
+    sections: [
+      {
+        cols: "1fr 1fr",
+        left: [
+          { img: "pot.jpg", alt: "Pot Nivea Creme pris dans une bulle d’eau sur fond bleu" },
+          { label: "Problématique", text: [
+            "Si Nivea bénéficie d’une identité historique forte, fondée sur le soin et la protection, la marque peine davantage à créer un lien avec les jeunes générations. Dans son rapport annuel de 2022, Beiersdorf souligne que les jeunes consommateurs, malgré leur intérêt pour les soins de la peau, présentent une <b>affinité moins importante avec Nivea que leurs aînés</b>.",
+            "Parallèlement, la Gen Z évolue dans un environnement marqué par l’<b>hyperconnexion</b>, la surinformation. Selon une étude mondiale menée par Deloitte en 2025, <b>40 %</b> de la génération Z déclarent se sentir stressés, anxieux constamment / la plupart du temps."
+          ]}
+        ],
+        right: [
+          { img: "logo-construction.jpg", alt: "Construction du logo Nivea Creme avec ses proportions" },
+          { img: "abribus.jpg", alt: "Affiche Nivea « Votre instant, votre bulle » dans un abribus, vue en fisheye" }
+        ]
+      },
+      {
+        cols: "1fr 1fr",
+        left: [
+          { img: "affiches.jpg", alt: "Trois affiches Nivea en bulle dans un escalier de métro" },
+          { img: "pack.jpg", alt: "Packaging Nivea Creme multi-usages édition limitée et son pot" },
+          { label: "Supports", text: [
+            "La campagne print reprend l’idée du “fisheye”, un angle de prise de vue très tendance sur les réseaux sociaux, pour attirer la Gen Z avec des tendances qui leur parlent, tout en ramenant cette dimension de bulle de protection, où chaque individu est dans sa propre bulle, sa salle de bain du quotidien."
+          ]},
+          { img: "presse.jpg", alt: "Annonce presse Nivea dans un magazine ouvert" }
+        ],
+        right: [
+          { label: "Intention", text: [
+            "L’objectif du projet est de <b>rajeunir l’image de Nivea</b>, tout en préservant son identité historique et ses valeurs fondamentales de soin. Pour cela, le projet a pour objectif de dépasser la dimension purement fonctionnelle du produit cosmétique pour proposer <b>une expérience émotionnelle</b>, en adéquation avec la Gen Z."
+          ]},
+          { img: "bulle.jpg", alt: "Porte-clé bulle transparente contenant un petit pot Nivea, accroché à un sac" },
+          { label: "Supports", text: [
+            "Le logo reprend les codes de la bulle, notamment avec le N, E et A. Le contraste entre le “Nivea” et le “Creme” amène une dimension rétro-futuriste au logo. Le choix d’une graisse typographique importante renforce la sensation de protection.",
+            "L’habillage du pot reprend des reflets de bulle pour le représenter lui-même comme une protection. De plus, il y a un porte-clé bulle vendu avec la version petite du pot, qui transforme la crème en accessoire du quotidien pour la Gen Z."
+          ]},
+          { img: "plv.jpg", alt: "Stand PLV Nivea en magasin avec des bulles portraits" }
+        ]
+      }
+    ]
   }
 
 };
