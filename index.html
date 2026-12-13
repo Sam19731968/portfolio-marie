@@ -40,15 +40,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 
 <!-- ===== LOADER ===== -->
 <style>
-.loader{position:fixed;inset:0;z-index:50;background:var(--black);display:flex;flex-direction:column;justify-content:space-between;padding:var(--margin)}
-.loader h2{font-size:var(--fs-xl);line-height:var(--lh-xl);letter-spacing:var(--ls-xl);font-weight:400}
-.loader h2 .m{padding-bottom:.06em}
-.loader h2 span span,.loader .count span{transform:translateY(100%)}
-.loader .count{align-self:flex-end;display:flex;gap:.4em}
+.loader{position:fixed;inset:0;z-index:50;background:var(--black);display:grid;place-items:center;padding:var(--margin)}
+.loader .count span{transform:translateY(100%)}
+.loader .count{display:flex;gap:.4em}
 </style>
 <div class="loader" aria-hidden="true">
-  <span></span>
-  <h2><span class="m"><span>Studio</span></span><span class="m"><span>Ekko</span></span></h2>
   <div class="count"><span class="m"><span class="num">Chargement</span></span><span class="m"><span class="num" id="cnt">0</span></span></div>
 </div>
 
@@ -500,11 +496,9 @@ panel.addEventListener("click",e=>{ if(e.target===panel) closeAbout() });
 function intro(){
   const tl=gsap.timeline();
   tl.set(wraps[0],{yPercent:100})
-    .to(".loader h2 .m>span",{y:0,duration:1.2,ease:E.reveal,stagger:.1},.4)
     .to(".loader .count .m>span",{y:0,duration:1.2,ease:E.reveal},.4)
     .to({v:0},{v:100,duration:1.6,ease:"power1.inOut",onUpdate(){ $("#cnt").textContent=Math.ceil(this.targets()[0].v) }},1.2)
     .to(".loader .count .m>span",{yPercent:-100,duration:1.1,ease:E.text},2.95)
-    .to(".loader h2 .m>span",{yPercent:-100,duration:1.2,ease:E.text},2.9)
     .to(".loader",{yPercent:-100,duration:.95,ease:E.page},3.2)
     .set(".loader",{display:"none"})
     .to(wraps[0],{yPercent:0,duration:.95,ease:E.page},3.2)
