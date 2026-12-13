@@ -6,7 +6,7 @@
 <title>Starter portfolio motion</title>
 <meta name="claude:search" content="Starter kit de portfolio de studio de design, sombre et typographique : loader avec compteur, slider plein écran de projets avec parallaxe inversée, mode index en bande, panneau latéral, curseur personnalisé et liens à texte roulant. Animations GSAP avec courbes personnalisées. Base de travail de type site portfolio Webflow.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ===== TOKENS (voir DESIGN-SYSTEM.md) ===== */
 :root{
@@ -171,6 +171,7 @@ footer .hin{transform:translateY(100%)}
 .lp-tags{position:absolute;right:var(--g);bottom:var(--g);color:#fff;font-size:clamp(14px,1.7vw,28px);letter-spacing:-.03em;text-shadow:0 1px 10px #0007}
 .lp-logo{position:absolute;left:var(--g);bottom:calc(min(52vw,760px)*-.095);width:min(52%,760px);z-index:2}
 .lp-logo img{display:block;width:100%;height:auto}
+.lp-logotxt{font-family:"Bodoni Moda","Didot","Bodoni 72",serif;font-weight:500;line-height:.8;letter-spacing:-.035em;color:#000;white-space:nowrap}
 .lp-year{display:flex;flex-direction:column;align-items:flex-end;padding:var(--g) var(--g) 0}
 .lp-year b{font-size:clamp(56px,9vw,150px);font-weight:700;letter-spacing:-.065em;line-height:.85}
 .lp-year span{font-size:clamp(14px,1.3vw,21px);letter-spacing:-.03em;margin-top:.25em}
@@ -215,7 +216,7 @@ html:not(.touch) *{cursor:none!important}
   <a class="roll" data-roll href="https://www.linkedin.com/in/marie-huguet-960896302?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener"><span class="m"><span class="hin">LinkedIn</span></span></a>
 </footer>
 
-<script src="projets/pages.js?v=202612131604"></script>
+<script src="projets/pages.js?v=202612131609"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
 <script>
@@ -370,6 +371,7 @@ function renderPage(p){
     <header class="lp-hero">
       <div class="lp-ph"><img src="${d+p.hero}" alt="${p.heroAlt||''}" decoding="async"></div>
       ${p.logo?`<div class="lp-logo" style="${p.logoStyle||''}"><img src="${d+p.logo}" alt="${p.logoAlt||''}"></div>`:''}
+      ${p.logoText?`<div class="lp-logo lp-logotxt" style="${p.logoStyle||''}">${p.logoText}</div>`:''}
       <p class="lp-tags">${p.tags}</p>
     </header>
     <div class="lp-year rv"><b>${p.year}</b><span>${p.level}</span></div>

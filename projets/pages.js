@@ -12,6 +12,7 @@
          <b>…</b> pour le gras
      { sticker: "chemin.svg", style: "left:…;top:…;width:…;rotate:…" }
    `logoStyle` : taille / position du logo d'en-tête (CSS)
+   `logoText`  : logo écrit en typo (Bodoni) quand il n'y a pas de fichier
    `cols` : largeur des deux colonnes, ex. "1fr 1fr" ou "2fr 3fr"
    ===================================================================== */
 window.PAGES = {
@@ -188,6 +189,36 @@ window.PAGES = {
         ],
         right: [
           { img: "citadium.jpg", alt: "Affiche Y2K Reloaded en feu sur la façade du Citadium Caumartin", ratio: 0.533 }
+        ]
+      }
+    ]
+  },
+  "vogue": {
+    dir: "projets/vogue/",
+    hero: "hero.jpg",
+    heroAlt: "Mains tenant la couverture Vogue France « Hybrides ! » à l’envers sur un canapé orange",
+    logoText: "VOGUE",
+    logoStyle: "width:auto;bottom:calc(-2.3vw);font-size:clamp(56px,10.6vw,190px)",
+    tags: "IA | Édition | Montage Photo",
+    year: "2024",
+    level: "2ème année - Workshop IA",
+    brief: [
+      "Création d’une femme hybride avec des éléments organiques pour la couverture du n°1054 de Vogue France en utilisant des outils IA."
+    ],
+    deliverables: ["Première de couverture"],
+    headline: "Une femme hybride représentant un univers cristallin.",
+    sections: [
+      {
+        cols: "1fr 1fr",
+        left: [
+          { img: "mockup.jpg", alt: "Magazine Vogue « Hybrides ! » posé sur un cube de bois au soleil" },
+          { label: "Concept", text: [
+            "J’ai choisi de créer une femme hybride issue d’un univers <b>minéral/cristallin</b>. L’idée était de traduire la <b>puissance féminine</b> de cet être fantastique, en m’inspirant de formes géométriques, des reflets de lumière et des textures de cristaux.",
+            "J’ai d’abord réalisé des <b>pré-montages</b> sur Photoshop pour travailler l’ensemble de l’image et ensuite me servir de <b>l’IA pour expérimenter</b>."
+          ]}
+        ],
+        right: [
+          { img: "couverture.jpg", alt: "Couverture Vogue France n°1054 : femme hybride aux cristaux, « Hybrides ! La mode dans la peau »" }
         ]
       }
     ]
